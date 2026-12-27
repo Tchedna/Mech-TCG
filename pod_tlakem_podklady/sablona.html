@@ -1,0 +1,127 @@
+<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Pod tlakem – prototyp</title>
+<meta name="claude:search" content="Testovací prototyp karetní hry s mechy Pod tlakem. Dva mechové s velkými ilustracemi, pára, zbraně a hrdinové; jeden člověk hraje za obě strany.">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;height:100vh;overflow:hidden;color:#f4ecd8;font:15px Alegreya,Georgia,serif;background:#15130f center/cover}
+#g{position:absolute;left:50%;top:50%;width:1720px;height:720px}
+.a{position:absolute;box-sizing:border-box;text-align:center}
+.c{position:relative;aspect-ratio:5/7;background:center/cover;border:2px solid #b89b5e;border-radius:10px;cursor:pointer;box-sizing:border-box;flex:none}
+.cap{position:absolute;left:5px;right:5px;bottom:5px;background:#14110ee8;border-radius:7px;padding:3px;pointer-events:none}
+.n{position:absolute;top:8px;width:52px;height:52px;border-radius:10px;border:2px solid #b89b5e;font:800 26px/30px Alegreya,serif;text-align:center;pointer-events:none}
+.on{border-color:#ffe08a;animation:gl 1.6s ease-in-out infinite alternate}@keyframes gl{from{box-shadow:0 0 0 5px #ffc233,0 0 35px 10px #ffa916}to{box-shadow:0 0 0 7px #ffe08a,0 0 75px 28px #ffa916}}.deck:hover{z-index:7}.deck:hover::after{content:attr(data-n);position:absolute;bottom:135px;left:-30px;width:150px;background:#14110ef2;border-radius:6px;padding:5px}.n small{display:block;font:12px/12px Alegreya,serif}.tg{outline:5px solid #d8402a}.ready{box-shadow:0 0 16px #ffd46b}.used{filter:brightness(.45)}
+.st{display:flex;gap:2px;margin-top:4px}.st i{flex:1;height:9px;background:#3a342a}.st i.f{background:#e8e0c8}.st i.x{border-bottom:3px solid #d8402a}
+h2{font-size:18px;margin:2px}p{margin:4px 0}
+button{font:800 14px Alegreya,serif;width:100%;background:#8a744a;color:#14110e;border:0;border-radius:6px;padding:7px 3px;margin:3px 0;cursor:pointer}button:disabled{opacity:.35}
+@keyframes hot{to{opacity:.55}}
+.dmg{border-color:#d8402a}.dmg::before{content:"";position:absolute;inset:0;border-radius:8px;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 70' preserveAspectRatio='none' fill='none'><path id='p' d='M0 14L13 22 17 33 28 37 31 50 44 57 50 70M17 33L7 43 9 52M28 37L40 30 50 31M13 22L22 9 20 0' stroke='%23000' stroke-width='.5'/><path d='M1 13L14 21 18 32 29 36 32 49 45 56' stroke='%23ffb070' stroke-width='.15'/></svg>") center/100% 100%,radial-gradient(circle at 30% 45%,#0000 20%,#1a0a02b0 85%);box-shadow:inset 0 0 30px 8px #c23a14aa;animation:hot 1.4s ease-in-out infinite alternate}
+.off{position:absolute;top:4px;right:4px;width:auto;margin:0;padding:3px 8px;font-size:13px}#mu{position:fixed;left:8px;top:8px;z-index:8;display:flex;gap:6px;align-items:center}#mu button{width:auto}#mu input[type=range]{width:90px}
+.pen{position:absolute;top:36px;left:8px;right:8px;background:#9c2a18;border-radius:6px;font-weight:800;font-size:15px;padding:3px;pointer-events:none}
+#h .used{filter:none;box-shadow:inset 0 0 0 200px #000b}#h .burn{position:absolute;top:3px;left:3px;right:3px;width:auto;margin:0;padding:3px;font-size:13px}
+#h{left:420px;width:880px;top:578px;display:flex;justify-content:center}#h .c{width:102px;margin:0 3px;transition:transform .15s}#h .c:hover{transform:translateY(-12px)}
+.new{animation:dr .9s both}.new::after{content:"";position:absolute;inset:0;background:var(--back) center/cover;border-radius:8px;animation:fl .9s both;pointer-events:none}
+@keyframes dr{from{translate:-420px -60px;rotate:-12deg}60%{translate:0 0;rotate:0deg}}@keyframes fl{0%,60%{opacity:1}100%{opacity:0}}
+#fs{position:fixed;right:8px;top:8px;width:auto;z-index:8}:fullscreen #fs{display:none}
+#z{position:fixed;inset:0;display:none;place-content:center;justify-items:center;background:#000d;pointer-events:none;z-index:9;font-size:2.6vh}#z div{height:90vh;aspect-ratio:5/7;background:center/cover}
+</style><div id="g"></div><button id="fs" onclick="document.documentElement.requestFullscreen?.()">Celá obrazovka</button><div id="mu"><button onclick="file.click()">Vybrat hudbu</button><button onclick="off=!au.paused;off?au.pause():au.play()">Hrát / stop</button><input type="range" min="0" max="1" step="0.05" value="0.35" oninput="au.volume=this.value" aria-label="Hlasitost"><input id="file" type="file" accept="audio/*" hidden><audio id="au" loop></audio></div><div id="z"><div></div><p></p></div>
+<script>
+const A=__ART__;
+const M={M1:['Koloss',3,16,3,12,'Jen +1 pára za tah'],M2:['Kosec',2,11,1,9,'V červené zóně +1 poškození'],M3:['Stará bába',2,13,2,10,'Výbuch ubere jen 2'],M4:['Poskok',1,9,1,7,'Nastupuje se 4 párami'],M5:['Dělník',1,11,1,8,'Při nasazení lízni kartu'],M6:['Čepel',1,10,1,8,'Náraz beze zbraně za 3']};
+// název, váha, životy, poškození, pára, popis
+const E={Z1:['Parní kosa',5,7,6,4],Z2:['Pěst',3,7,4,2],Z4:['Kotoučová pila',3,6,4,2,'Proti dílům +1'],Z5:['Čtyřdělo',4,5,5,3],Z6:['Parní buchar',3,8,4,2,'Soupeř ztratí 2 páry'],Z7:['Motorová pila',3,5,3,2,'Proti dílům dvojnásob'],Z9:['Dráp',4,6,4,3,'Ignoruje pancíř'],Z12:['Kulomet v hangáru',3,4,4,2,'2 zásahy po 2'],Z13:['Rotační kulomet',4,5,6,3,'3 zásahy po 2, bonus přidá zásah'],
+Z3:['Plát s lampami',2,6,0,0,'Pancíř +1'],Z8:['Pomocný kotel',2,4,0,0,'+1 pára za tah'],Z10:['Pancéřový díl',3,7,0,0,'Pancíř +2'],Z11:['Hrudní plát',2,5,0,0,'Trup +4'],
+H1:['Veterán',0,0,0,0,'Jednou zruší výbuch, pára na 5'],H3:['Komisařka',0,0,0,0,'Bonus páry o stupeň vyšší'],H4:['Topič',0,0,0,0,'+1 pára za tah'],H5:['Mechanička',0,0,0,0,'Když neútočíš, opraví dílu 2'],H6:['Dělostřelkyně',0,0,0,0,'+1 poškození proti dílům'],U1:['Uhlí',0,0,0,0,'+3 páry']};
+const fee=k=>k[0]=='Z'?(E[k][1]>3?2:1):0;
+const $=q=>document.querySelector(q),mix=a=>{for(let i=a.length;--i>0;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const com='H1 H3 H4 H5 H6 U1 U1 U1 U1 U1 Z3 Z10 Z8 Z5 Z7 ';
+let first=1;try{first=+(localStorage.first??1)}catch(e){}
+let opened=false;
+const PACK=__PACK__;
+const EPIC='M1 H1 H3 Z1 Z6 Z9'.split(' '),RARE='M2 M3 H6 Z5 Z7 Z8 Z13'.split(' '),COMMON='M4 M5 M6 H4 H5 Z2 Z3 Z4 Z10 Z11 Z12'.split(' ');
+let P,t,turn,phase,log,tg,hist;
+// me: null = dva u jednoho PC, 0/1 = kdo jsem ve hře po síti (nastavuje online/online.js)
+let me=null;const ja=()=>me??t,moje=()=>me==null||me==t;
+const url=k=>`url(${A[k]})`;
+function init(){opened=false;P=['Z1 Z2 Z2 Z4 Z6','Z9 Z12 Z12 Z13 Z11'].map(x=>({d:mix((com+x).split(' ')),hand:[],bin:[],hg:[],m:null,pts:0}));P.forEach(p=>{for(let i=0;i<5;i++)draw(p)});first=1-first;try{localStorage.first=first}catch(e){}t=first;turn=1;phase='pick';log=[`Začíná hráč ${first+1}`];tg='trup';render()}
+function draw(p){p.fresh=(p.fresh||0)+1;if(!p.d.length)p.d=mix(p.bin.splice(0));if(p.d.length)p.hand.push(p.d.pop())}
+const say=s=>log.unshift(s);
+const has=(m,k)=>m.parts.some(x=>x.k==k);
+const armor=m=>M[m.k][3]+(has(m,'Z3')?1:0)+(has(m,'Z10')?2:0);
+const load=m=>m.parts.reduce((s,x)=>s+E[x.k][1],m.heroes.length);
+function deploy(k){const p=P[t];p.hg.splice(p.hg.indexOf(k),1);p.m={k,hp:M[k][2],max:M[k][2],st:k=='M4'?4:2,parts:[],heroes:[],saved:false};if(phase=='first'&&t!=first)p.m.st++;if(k=='M5')draw(p);say(`Hráč ${t+1} nasadil: ${M[k][0]}`);
+if(phase=='first'){t=1-t;if(!P[t].m){render();return}t=first;begin()}else begin();render()}
+function begin(){const p=P[t];phase='play';tg='trup';if(!p.m){phase='deploy';return}const m=p.m;draw(p);m.st+=(m.k=='M1'?1:2)+(has(m,'Z8')?1:0)+(m.heroes.includes('H4')?1:0);p.eq=p.coal=p.drew=false}
+function pick(k){const p=P[t],i=p.hg.indexOf(k);if(i<0)p.hg.push(k);else p.hg.splice(i,1);render()}
+const sum=p=>p.hg.reduce((s,k)=>s+M[k][1],0);
+function confirmPick(){if(t==first)t=1-first;else{t=first;phase='first'}render()}
+function can(k){const p=P[t],m=p.m;if(phase!='play'||!moje())return false;if(k=='U1')return !p.coal;if(p.eq)return false;if(k[0]=='H')return load(m)<M[m.k][4];return m.st>=fee(k)&&load(m)+E[k][1]<=M[m.k][4]}
+function unmount(k,j){const p=P[t],m=p.m;if(phase!='play'||!m)return;if(j<0)p.bin.push(...m.heroes.splice(m.heroes.indexOf(k),1));else{p.bin.push(m.parts.splice(j,1)[0].k);if(k=='Z11'){m.max-=4;m.hp=Math.max(1,m.hp-4)}}tg='trup';say(`Hráč ${t+1} sundal: ${E[k][0]}`);render()}
+function burn(i){const p=P[t];if(phase!='play'||p.coal)return;p.bin.push(...p.hand.splice(i,1));p.m.st++;p.coal=true;say(`Hráč ${t+1} spálil kartu (+1 pára)`);render()}
+function play(i){const p=P[t],m=p.m,k=p.hand[i];if(!can(k))return;p.hand.splice(i,1);
+if(k=='U1'){m.st+=3;p.coal=true;p.bin.push(k)}else{p.eq=true;m.st-=fee(k);if(k[0]=='H')m.heroes.push(k);else{m.parts.push({k,hp:E[k][2]});if(k=='Z11'){m.hp+=4;m.max+=4}}}say(`Hráč ${t+1}: ${E[k][0]}`);render()}
+function kill(i){const p=P[i],m=p.m;if(!m||m.hp>0)return;P[1-i].pts+=M[m.k][1];say(`${M[m.k][0]} je zničen`);p.bin.push(...m.parts.map(x=>x.k),...m.heroes);p.m=null}
+function boom(){const m=P[t].m;if(m.heroes.includes('H1')&&!m.saved){m.saved=true;m.st=5;say('Veterán zabránil výbuchu');return}const d=m.k=='M3'?2:4;m.hp-=d;m.st=3;say(`VÝBUCH! Trup −${d}`);kill(t)}
+const tier=s=>s>=9?3:s>=7?2:s>=4?1:0;
+function shoot(j){const me=P[t].m,en=P[1-t].m,w=j<0?null:me.parts[j];let dmg,b=0;const risk=me.st>10?1:me.st==10?.5:me.st==9?.25:0;
+if(w){const e=E[w.k];b=tier(me.st);if(me.heroes.includes('H3'))b=Math.min(3,b+1);
+dmg=e[3]+(w.k=='Z13'?2*b:b)+(me.k=='M2'&&me.st>=9?1:0)-(w.hp<=e[2]/2?1:0);me.st-=e[4]}else{if(me.st<1)return;me.st--;dmg=me.k=='M6'?3:2}
+const part=tg=='trup'?null:en.parts[tg];
+if(part){if(w&&w.k=='Z4')dmg++;if(me.heroes.includes('H6'))dmg++;if(w&&w.k=='Z7')dmg*=2;part.hp-=dmg;say(`${E[part.k][0]} dostal ${dmg}`);if(part.hp<=0){en.parts.splice(tg,1);P[1-t].bin.push(part.k);if(part.k=='Z11'){en.max-=4;en.hp=Math.max(1,en.hp-4)}say(`${E[part.k][0]} je zničen`)}}
+else{const d=Math.max(0,dmg-(w&&w.k=='Z9'?0:armor(en)));en.hp-=d;say(`Trup dostal ${d}`)}
+if(w&&w.k=='Z6')en.st=Math.max(0,en.st-2);kill(1-t);if(Math.random()<risk)boom();end(true)}
+function whistle(){const p=P[t];if(p.drew||p.m.st<2)return;p.m.st-=2;p.drew=true;draw(p);say(`Hráč ${t+1} zapískal a líznul kartu`);render()}
+const vitez=()=>P.findIndex((q,i)=>q.pts>=4||(!P[1-i].m&&!P[1-i].hg.length));
+function end(shot){const p=P[t];if(p.m){const m=p.m;if(!shot&&m.heroes.includes('H5')){const x=m.parts.filter(x=>x.hp<E[x.k][2]).sort((a,b)=>a.hp/E[a.k][2]-b.hp/E[b.k][2])[0];if(x)x.hp=Math.min(E[x.k][2],x.hp+2)}if(m.st>10)boom()}
+const w=vitez();if(w>=0){phase='over';say(`Vyhrál hráč ${w+1}`)}else{t=1-t;turn++;begin()}render()}
+const card=(k,cls='',act='',st='',inner='')=>`<div class="c ${cls}" style="background-image:${url(k)};${st}" data-k="${k}" onclick="${act}">${inner}</div>`;
+const box=(x,y,w,h,inner,st='')=>`<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${st}">${inner}</div>`;
+const dark='background:#14110ee8;border:2px solid #b89b5e;border-radius:10px;';
+function aim(v){tg=v;render()}
+function openPack(){opened=true;const c=mix([...COMMON]).slice(0,3),r=mix([...RARE]),top=Math.random()<.25,ids=[...c,r[0],top?mix([...EPIC])[0]:r[1]];
+const tp=ids.map(k=>`<template class="t"><div class="c" style="--bg:url(${A[k]})"><img src="${A[k]}" alt="${(M[k]||E[k])[0]}"><i class="f"></i><i class="g"></i><i class="r"></i><span>${(M[k]||E[k])[0]}</span></div></template>`).join('');
+const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:30;background:#0b0a10';
+d.innerHTML='<iframe style="width:100%;height:100%;border:0"></iframe><button style="position:absolute;right:12px;top:12px;width:auto;padding:10px 18px">Zpět do hry</button>';
+d.querySelector('button').onclick=()=>d.remove();d.querySelector('iframe').srcdoc=PACK.replace('__CARDS__',()=>`<script>const F=['','','cos','rev','${top?'tin':'rev'}'],BACK='${A.R1}'<\/script>`+tp);document.body.append(d);render()}
+function side(i){const p=P[i],m=p.m,o=i?885:0,mine=i==t&&phase=='play'&&moje(),foe=i!=t&&phase=='play'&&turn>1&&moje();
+let h=box(i?1490:40,590,190,100,`<h2>Hráč ${i+1}${i==me?' (ty)':''}: ${p.pts}/4</h2>${m?`<p>Pára ${m.st}${m.st>=9?', hrozí výbuch':''}</p><div class="st">${[...Array(10)].map((_,n)=>`<i class="${n<m.st?'f':''} ${n>7?'x':''}"></i>`).join('')}</div>`:''}`,dark+'padding:6px');
+const px=i?1375:255;
+h+=`<div class="a deck" data-n="Zbývá karet: ${p.d.length}" style="left:${px}px;top:582px;width:90px;height:126px">${card('R1','','','width:90px')}</div>`;
+if(i!=ja())h+=box(i?1265:355,610,80,90,p.hand.map((_,n)=>card('R1','','',`position:absolute;left:${n*8}px;width:46px;transform:rotate(${(n-p.hand.length/2)*4}deg)`)).join(''));
+h+=box(o+40,4,755,22,`V hangáru: ${p.hg.map(k=>M[k][0]).join(', ')||'nic'}`);
+if(!m)return h;
+h+=box(o+224,30,387,550,card(m.k,(i==t?'on ':'')+(foe&&tg=='trup'?'tg':''),foe?"aim('trup')":'','width:387px;height:550px',`<b class="n" style="left:8px;background:#8a6a24" title="pancíř">${armor(m)}<small>pancíř</small></b><b class="n" style="right:8px;background:#7a2e35" title="trup">${m.hp}<small>trup</small></b><div class="cap"><b>${M[m.k][0]}</b>, nosnost ${load(m)}/${M[m.k][4]}. ${M[m.k][5]}</div>`));
+const it=[...m.heroes.map(k=>({k,hero:1})),...m.parts.map((x,j)=>({...x,j}))],rows=Math.max(2,Math.ceil(it.length/2)),sh=Math.min(240,(540-(rows-1)*14)/rows),sw=sh*5/7;
+for(let n=0;n<rows*2;n++){const x=o+(n%2?623:40)+(172-sw)/2,y=40+(n>>1)*(sh+14),a=it[n];
+if(!a){h+=box(x,y,sw,sh,'volný slot',`border:2px dashed #b89b5e88;border-radius:10px;line-height:${sh}px`);continue}
+const e=E[a.k],fire=mine&&turn>1&&!a.hero&&e[3]&&P[1-t].m&&m.st>=e[4];
+const cls=(!a.hero&&a.hp<=e[2]/2?'dmg ':'')+(fire?'ready ':'')+(foe&&tg===a.j?'tg':'');
+h+=box(x,y,sw,sh,card(a.k,cls,fire?`shoot(${a.j})`:foe&&!a.hero?`aim(${a.j})`:'',`width:${sw}px;height:${sh}px`,(mine?`<button class="off" onclick="event.stopPropagation();unmount('${a.k}',${a.hero?-1:a.j})">Sundat</button>`:'')+`${!a.hero&&a.hp<=e[2]/2?`<div class="pen">${e[3]?'Poškozeno: −1':'Poškozeno'}</div>`:''}<div class="cap">${e[0]}${a.hero?'':` ${a.hp}/${e[2]}`}${mine&&e[3]?`<br>pára ${e[4]}`:''}</div>`))}
+return h}
+function mid(){const p=P[t],J=moje();let h=`<h2>${phase=='over'?'Konec zápasu':me==null?'Hraje hráč '+(t+1):J?'Jsi na tahu':'Hraje soupeř'}</h2>`;
+if(phase=='over'&&me!=null)h+=`<p>${vitez()==me?'Vyhráváš.':'Prohráváš.'}</p>`;
+if(!J&&phase!='over'&&phase!='play')h+=`<p>${phase=='pick'?'Soupeř si vybírá mechy.':'Soupeř nasazuje mecha.'}</p>`;
+if(J&&phase=='pick')h+=`<p>Vyber až 3 mechy, nejvýš 6 bodů.</p><p>${p.hg.length} mechy, ${sum(p)} bodů</p><button onclick="confirmPick()" ${p.hg.length&&sum(p)<=6?'':'disabled'}>Potvrdit hangár</button>`;
+if(J&&(phase=='first'||phase=='deploy'))h+='<p>Klikni na mecha, kterého nasadíš.</p>';
+if(J&&phase=='play'){const m=p.m;if(turn==1)h+='<p>V prvním tahu se neútočí.</p>';else if(P[1-t].m){h+=`<p>Cíl klikni u soupeře. Zbraň klikni u sebe.</p>${m.st>=9?`<p>Výbuch ${m.st>10?100:m.st==10?50:25} %</p>`:''}<button onclick="shoot(-1)" ${m.st?'':'disabled'}>Narazit (pára 1)</button>`}
+h+=`<button onclick="whistle()" ${p.drew||m.st<2?'disabled':''}>Líznout kartu (pára 2)</button><button onclick="end(false)">Ukončit tah</button>`}
+if(phase=='over'&&!opened&&(me==null||vitez()==me))h+=`<button onclick="openPack()">Vítěz: otevřít balíček</button>`;
+if(me==null||phase=='over'&&(opened||vitez()==me))h+=`<button onclick="init()">Nová hra</button>`;
+return box(803,30,114,540,h+log.slice(0,4).map(l=>`<p>${l}</p>`).join(''),dark+'padding:5px;overflow:auto')}
+const choosing=()=>['pick','first','deploy'].includes(phase);
+function render(){$('#z').style.display='none';const p=P[ja()],J=moje();let h;
+if(choosing()&&(J||phase!='deploy')){const list=phase=='pick'&&(J||!p.hg.length)?Object.keys(M):p.hg;
+h=box(0,150,1720,310,list.map(k=>card(k,phase=='pick'&&!p.hg.includes(k)?'used':'ready',!J?'':phase=='pick'?`pick('${k}')`:`deploy('${k}')`,'width:220px',`<div class="cap">${M[k][0]}, ${M[k][1]} b.</div>`)).join(''),'display:flex;gap:20px;justify-content:center')+mid().replace('left:803px;top:30px;width:114px;height:540px','left:710px;top:480px;width:300px;height:230px')}
+else{const f=p.hand.length-(p.fresh||0);h=side(0)+side(1)+mid()+`<div class="a" id="h">${p.hand.map((k,i)=>card(k,(can(k)?'':'used ')+(i>=f?'new':''),`play(${i})`,p.hand.length>8?'margin:0 -8px':'',(J&&phase=='play'&&!p.coal&&k!='U1'?`<button class="burn" onclick="event.stopPropagation();burn(${i})">Spálit +1</button>`:'')+(fee(k)?`<div class="cap">pára ${fee(k)}</div>`:''))).join('')}</div>`;p.fresh=0}
+$('#g').innerHTML=h}
+function fit(){$('#g').style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1720,innerHeight/720)})`}
+addEventListener('resize',fit);
+let zt;addEventListener('mouseover',e=>{clearTimeout(zt);const k=e.target.dataset?.k;$('#z').style.display='none';if(!k)return;zt=setTimeout(()=>{if(k=='R1')return;const c=M[k]?`${c0(k)}`:`${E[k][0]}: ${E[k][5]||''}${E[k][2]?` (váha ${E[k][1]}, životy ${E[k][2]}${E[k][3]?`, poškození ${E[k][3]}, pára ${E[k][4]}`:''})`:''}`;$('#z div').style.backgroundImage=url(k);$('#z p').textContent=c;$('#z').style.display='grid'},450)});
+const c0=k=>`${M[k][0]}: ${M[k][1]} b., trup ${M[k][2]}, pancíř ${M[k][3]}, nosnost ${M[k][4]}. ${M[k][5]}`;
+document.body.style.backgroundImage=`linear-gradient(#0003,#0006),${url('B1')}`;document.body.style.setProperty('--back',url('R1'));fit();init();
+const au=document.getElementById('au'),file=document.getElementById('file');au.volume=.35;
+const store=f=>new Promise((ok,no)=>{const r=indexedDB.open('podtlakem');r.onupgradeneeded=()=>r.result.createObjectStore('m');r.onerror=no;r.onsuccess=()=>{const o=r.result.transaction('m','readwrite').objectStore('m');const q=f?o.put(f,'music'):o.get('music');q.onsuccess=()=>ok(q.result);q.onerror=no}});
+const load_=f=>new Promise(ok=>{if(!f)return ok();const r=new FileReader();r.onload=()=>{au.src=r.result;ok()};r.readAsDataURL(f)});
+let off=false;const start=()=>{if(!off&&au.getAttribute('src')&&au.paused)au.play().catch(()=>{})};
+addEventListener('click',e=>{if(!e.target.closest('#mu'))start()},true);
+file.onchange=()=>{const f=file.files[0];if(!f)return;off=false;load_(f).then(start);try{store(f).catch(()=>{})}catch(e){}};
+if(!au.getAttribute('src'))try{store().then(load_).catch(()=>{})}catch(e){}
+</script></html>

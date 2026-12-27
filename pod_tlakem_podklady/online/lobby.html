@@ -1,0 +1,29 @@
+<style>
+#lo{position:fixed;inset:0;z-index:20;display:flex;gap:6vh;align-items:center;background:#0e0c0a;overflow:auto}#lo[hidden],#lo [hidden],#hl[hidden]{display:none}
+#lo .obr{flex:none;height:100vh;aspect-ratio:5/7;max-width:45vw;background:center/cover}
+#lo .txt{flex:1;max-width:34em;padding:4vh 4vh 4vh 0;font-size:max(17px,2.1vh);line-height:1.45}
+#lo h1{font-size:max(44px,9vh);line-height:1;margin:0 0 3vh}#lo p{margin:0 0 2vh}
+#lo button{width:auto;font-size:1.15em;padding:.55em 1.3em;border-radius:3px}
+#lo input{box-sizing:border-box;width:100%;font:inherit;padding:.5em;margin-bottom:1.5vh;background:#1d1914;color:#f4ecd8;border:2px solid #b89b5e;border-radius:3px}
+#lo ul{margin:4vh 0;padding:2.5vh 0 0 1.1em;border-top:2px solid #b89b5e66;color:#cfc4a8}#lo li{margin-bottom:.4em}
+#chyba{color:#ff9d7a}#lo .sig{font-size:14px;color:#a89c80;margin:0}#lo .sig a{color:inherit}
+#hl{position:fixed;left:50%;top:8px;translate:-50% 0;z-index:8;background:#9c2a18;padding:6px 14px;border-radius:3px;font-weight:800;pointer-events:none}
+</style>
+<div id="hl" role="status" hidden></div>
+<div id="lo"><div class="obr" style="background-image:url(__M1__)"></div><div class="txt">
+<h1>Pod tlakem</h1>
+<div data-kdy="uvod">
+<p>Souboj parních mechů pro dva. Každý hraje u&nbsp;svého počítače, soupeři stačí poslat odkaz.</p></div>
+<p id="chyba" data-kdy="chyba"></p>
+<p data-kdy="uvod chyba"><button id="zaloz">Založit hru</button></p>
+<div data-kdy="cekam"><p>Pošli soupeři tenhle odkaz. Jakmile hru přijme, začne se hrát.</p>
+<input id="odkaz" readonly aria-label="Odkaz pro soupeře"><p><button id="kopiruj">Kopírovat odkaz</button></p></div>
+<div data-kdy="pozvanka"><p>Soupeř tě zve na souboj parních mechů. Hraje se v&nbsp;prohlížeči na počítači.</p><p><button id="prijmi">Přijmout výzvu</button></p></div>
+<p data-kdy="rozdava">Čeká se na soupeře, až se rozdají karty.</p>
+<ul><li>Vyber až 3&nbsp;mechy, dohromady nejvýš za 6&nbsp;bodů.</li>
+<li>V&nbsp;tahu přilož uhlí, namontuj díl nebo posaď hrdinu a&nbsp;vystřel. Cíl klikni u&nbsp;soupeře, zbraň u&nbsp;sebe.</li>
+<li>Víc páry znamená silnější ránu. Od&nbsp;9&nbsp;páry ti ale může vybuchnout vlastní mech.</li>
+<li>Vyhrává 4&nbsp;body za zničené mechy, nebo když soupeři mechové dojdou.</li>
+<li>Kartu si zvětšíš, když na ní chvíli podržíš myš.</li></ul>
+<p class="sig">© 2026 mucker.cz — všechna práva vyhrazena · postaveno s&nbsp;<a href="https://mucker.cz/love.html" target="_blank" aria-label="láskou">♥</a> · <a href="https://mucker.cz/soukromi.html" target="_blank">Soukromí a&nbsp;cookies</a></p>
+</div></div>

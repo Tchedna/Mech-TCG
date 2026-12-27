@@ -1,0 +1,8 @@
+Options -Indexes
+# HTML se nesmí držit v cache CDN: starý klient by hrál proti novému.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html?$">
+    Header set Cache-Control "no-cache, must-revalidate"
+    Header unset Expires
+  </FilesMatch>
+</IfModule>
