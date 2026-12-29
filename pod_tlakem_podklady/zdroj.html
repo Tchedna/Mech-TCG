@@ -40,7 +40,7 @@ const M={M1:['Koloss',3,16,3,12,'Jen +1 pára za tah'],M2:['Kosec',2,11,1,9,'V �
 // název, váha, životy, poškození, pára, popis
 const E={Z1:['Parní kosa',5,7,6,4],Z2:['Pěst',3,7,4,2],Z4:['Kotoučová pila',3,6,4,2,'Proti dílům +1'],Z5:['Čtyřdělo',4,5,5,3],Z6:['Parní buchar',3,8,4,2,'Soupeř ztratí 2 páry'],Z7:['Motorová pila',3,5,3,2,'Proti dílům dvojnásob'],Z9:['Dráp',4,6,4,3,'Ignoruje pancíř'],Z12:['Kulomet v hangáru',3,4,4,2,'2 zásahy po 2'],Z13:['Rotační kulomet',4,5,6,3,'3 zásahy po 2, bonus přidá zásah'],
 Z3:['Plát s lampami',2,6,0,0,'Pancíř +1'],Z8:['Pomocný kotel',2,4,0,0,'+1 pára za tah'],Z10:['Pancéřový díl',3,7,0,0,'Pancíř +2'],Z11:['Hrudní plát',2,5,0,0,'Trup +4'],
-H1:['Veterán',0,0,0,0,'Jednou zruší výbuch, pára na 5'],H3:['Komisařka',0,0,0,0,'Bonus páry o stupeň vyšší'],H4:['Topič',0,0,0,0,'+1 pára za tah'],H5:['Mechanička',0,0,0,0,'Když neútočíš, opraví dílu 2'],H6:['Dělostřelkyně',0,0,0,0,'+1 poškození proti dílům'],U1:['Uhlí',0,0,0,0,'+3 páry']};
+H1:['Veterán',0,0,0,0,'Jednou zruší výbuch, pára na 5'],H3:['Komisařka',0,0,0,0,'Bonus páry o stupeň vyšší'],H4:['Topič',0,0,0,0,'+1 pára za tah'],H5:['Mechanička',0,0,0,0,'Když neútočíš, opraví trup mecha o 2'],H6:['Dělostřelkyně',0,0,0,0,'+1 poškození proti dílům'],U1:['Uhlí',0,0,0,0,'+3 páry']};
 // Stejné karty v balíčku se liší písmenem kopie (U1, U1b, U1c…), aby fólii nesla jen jedna. zk() vrátí kartu bez něj.
 const KOPIE=['','b','c','d','e'],zk=k=>k.replace(/[b-e]$/,''),kopie=a=>a.map((k,i)=>k+KOPIE[a.slice(0,i).filter(x=>x==k).length]);
 const fee=k=>k[0]=='Z'?(E[zk(k)][1]>3?2:1):0;
@@ -58,6 +58,8 @@ function init(){opened=false;sel=ev=null;P=['Z1 Z2 Z2 Z4 Z6','Z9 Z12 Z12 Z13 Z11
 function draw(p){p.fresh=(p.fresh||0)+1;if(!p.d.length)p.d=mix(p.bin.splice(0));if(p.d.length)p.hand.push(p.d.pop())}
 const say=s=>log.unshift(s);
 const has=(m,k)=>m.parts.some(x=>x.k==k);
+// Zbraň může vystřelit, když má mech dost páry a nebyla namontovaná v tomhle tahu (od = tah montáže).
+const strili=x=>!!E[x.k][3]&&P[t].m.st>=E[x.k][4]&&x.od!==turn;
 const armor=m=>M[m.k][3]+(has(m,'Z3')?1:0)+(has(m,'Z10')?2:0);
 const load=m=>m.parts.reduce((s,x)=>s+E[x.k][1],m.heroes.length);
 function deploy(k){const p=P[t];pozadi();p.hg.splice(p.hg.indexOf(k),1);p.m={k,hp:M[k][2],max:M[k][2],st:k=='M4'?4:2,parts:[],heroes:[],saved:false};if(phase=='first'&&t!=first)p.m.st++;if(k=='M5')draw(p);say(`Hráč ${t+1} nasadil: ${M[k][0]}`);
@@ -70,7 +72,7 @@ function can(k){k=zk(k);const p=P[t],m=p.m;if(phase!='play'||!moje())return fals
 function unmount(k,j){const p=P[t],m=p.m;if(phase!='play'||!m)return;sel=null;if(j<0)p.bin.push(...m.heroes.splice(m.heroes.indexOf(k),1));else{p.bin.push(m.parts.splice(j,1)[0].c);if(k=='Z11'){m.max-=4;m.hp=Math.max(1,m.hp-4)}}tg='trup';say(`Hráč ${t+1} sundal: ${E[k][0]}`);render()}
 function burn(i){const p=P[t];if(phase!='play'||p.coal)return;p.bin.push(...p.hand.splice(i,1));p.m.st++;p.coal=true;say(`Hráč ${t+1} spálil kartu (+1 pára)`);render()}
 function play(i){const p=P[t],m=p.m,c=p.hand[i],k=zk(c);if(!can(c))return;p.hand.splice(i,1);sel=null;
-if(k=='U1'){m.st+=3;p.coal=true;p.bin.push(c)}else{p.eq=true;m.st-=fee(k);if(k[0]=='H')m.heroes.push(k);else{m.parts.push({k,c,hp:E[k][2]});if(k=='Z11'){m.hp+=4;m.max+=4}}}say(`Hráč ${t+1}: ${E[k][0]}`);render()}
+if(k=='U1'){m.st+=3;p.coal=true;p.bin.push(c)}else{p.eq=true;m.st-=fee(k);if(k[0]=='H')m.heroes.push(k);else{m.parts.push({k,c,hp:E[k][2],od:turn});if(k=='Z11'){m.hp+=4;m.max+=4}}}say(`Hráč ${t+1}: ${E[k][0]}`);render()}
 function kill(i){const p=P[i],m=p.m;if(!m||m.hp>0)return;P[1-i].pts+=M[m.k][1];say(`${M[m.k][0]} je zničen`);p.bin.push(...m.parts.map(x=>x.c),...m.heroes);p.m=null}
 function boom(){const m=P[t].m;if(m.heroes.includes('H1')&&!m.saved){m.saved=true;m.st=5;say('Veterán zabránil výbuchu');return}const d=m.k=='M3'?2:4;(ev||(ev={n:Date.now()})).x=[...pos(t,-1),d];m.hp-=d;m.st=3;say(`VÝBUCH! Trup −${d}`);kill(t)}
 const tier=s=>s>=9?3:s>=7?2:s>=4?1:0;
@@ -78,7 +80,7 @@ function pos(i,j){const o=i?885:0,m=P[i].m;if(j<0||j=='trup')return[o+417,305];c
 function dmgOf(j,v){const m=P[t].m,en=P[1-t].m,w=j<0?null:m.parts[j];let d,b=0;
 if(w){b=tier(m.st);if(m.heroes.includes('H3'))b=Math.min(3,b+1);d=E[w.k][3]+(w.k=='Z13'?2*b:b)+(m.k=='M2'&&m.st>=9?1:0)-(w.hp<=E[w.k][2]/2?1:0)}else d=m.k=='M6'?3:2;
 if(v!='trup'){if(w&&w.k=='Z4')d++;if(m.heroes.includes('H6'))d++;if(w&&w.k=='Z7')d*=2;return d}return Math.max(0,d-(w&&w.k=='Z9'?0:armor(en)))}
-function shoot(j){const m=P[t].m,en=P[1-t].m,w=j<0?null:m.parts[j];if(!w&&m.st<1)return;const risk=m.st>10?1:m.st==10?.5:m.st==9?.25:0;
+function shoot(j){const m=P[t].m,en=P[1-t].m,w=j<0?null:m.parts[j];if(w?w.od===turn:m.st<1)return;const risk=m.st>10?1:m.st==10?.5:m.st==9?.25:0;
 const part=tg=='trup'?null:en.parts[tg],d=dmgOf(j,part?tg:'trup');sel=null;
 ev={n:Date.now(),s:[...pos(t,j),...pos(1-t,part?tg:'trup'),d,w?w.k:m.k]};if(risk)ev.r=pos(t,-1);m.st-=w?E[w.k][4]:1;
 const tz=w&&/^Z(5|12|13)$/.test(w.k)?'s':w&&w.k=='Z9'?'c':w&&/^Z[47]$/.test(w.k)?'p':w&&w.k=='Z1'?'r':!w&&m.k=='M6'?'m':'d',ob=part||en;ob.z=((ob.z||'')+tz.repeat(Math.max(0,d))).slice(-60);
@@ -87,7 +89,7 @@ else{en.hp-=d;say(`Trup dostal ${d}`)}
 if(w&&w.k=='Z6')en.st=Math.max(0,en.st-2);kill(1-t);if(Math.random()<risk)boom();end(true)}
 function whistle(){const p=P[t];if(p.drew||p.m.st<2)return;p.m.st-=2;sel=null;p.drew=true;draw(p);say(`Hráč ${t+1} zapískal a líznul kartu`);render()}
 const vitez=()=>{const w=[0,1].filter(i=>P[i].pts>=6||(!P[1-i].m&&!P[1-i].hg.length));return w.length>1?2:w.length?w[0]:-1};
-function end(shot,klid){const p=P[t];sel=null;if(!shot)ev=null;if(p.m){const m=p.m;if((!shot||klid)&&m.heroes.includes('H5')){const x=m.parts.filter(x=>x.hp<E[x.k][2]).sort((a,b)=>a.hp/E[a.k][2]-b.hp/E[b.k][2])[0];if(x)x.hp=Math.min(E[x.k][2],x.hp+2)}if(m.st>10)boom()}
+function end(shot,klid){const p=P[t];sel=null;if(!shot)ev=null;if(p.m){const m=p.m;if((!shot||klid)&&m.heroes.includes('H5')&&m.hp<m.max){const o=Math.min(2,m.max-m.hp);m.hp+=o;say(`Mechanička opravila mecha: +${o}`)}if(m.st>10)boom()}
 const w=vitez();if(w>=0){phase='over';say(w==2?'Remíza':`Vyhrál hráč ${w+1}`)}else{t=1-t;turn++;begin()}render()}
 let maj=0;// čí karty se zrovna kreslí
 const card=(k,cls='',act='',st='',inner='')=>{const f=fol(maj,k),z=zk(k);return`<div class="c ${cls}" style="background-image:${f=='hol'?`url(${HOLONAHLED[z]})`:url(z)};${st}" data-k="${z}" data-f="${f}" onclick="${act}">${inner}</div>`};
@@ -99,7 +101,7 @@ function hint(){if(phase!='play'||!moje())return'';const p=P[t],m=p.m,foe=turn>1
 if(sel!==null)return`Vyber cíl: mecha, nebo jeho díl. Zrušíš klikem na ${sel<0?'Narazit':'zbraň'}.`;
 if(!p.coal&&p.hand.some(k=>zk(k)=='U1'))return'Můžeš přiložit uhlí (+3 páry).';
 if(!p.eq&&p.hand.some(k=>zk(k)!='U1'&&can(k)))return'Můžeš přidat díl nebo hrdinu ze světlých karet.';
-if(foe&&m.parts.some(x=>E[x.k][3]&&m.st>=E[x.k][4]))return'Můžeš zaútočit svítící zbraní.';
+if(foe&&m.parts.some(strili))return'Můžeš zaútočit svítící zbraní.';
 if(foe&&m.st>0)return'Můžeš narazit (tlačítko uprostřed), nebo ukončit tah.';
 return muze()?'Můžeš ještě spálit nebo líznout kartu, nebo ukončit tah.':'Nic dalšího zahrát nejde, tah končí sám.'}
 // Zbývá hráči ještě něco? Uhlí nebo spálení, výbava, líznutí, výstřel či náraz. Sundání vlastní karty se nepočítá.
@@ -208,9 +210,9 @@ h+=box(o+224,30,387,550,card(m.k,(i==t?'on ':'')+(m.st>=9?'kotel ':'')+(foe?'tg'
 const it=[...m.heroes.map(k=>({k,hero:1})),...m.parts.map((x,j)=>({...x,j}))],rows=Math.max(2,Math.ceil(it.length/2)),sh=Math.min(240,(540-(rows-1)*14)/rows),sw=sh*5/7;
 for(let n=0;n<rows*2;n++){const x=o+(n%2?623:40)+(172-sw)/2,y=40+(n>>1)*(sh+14),a=it[n];
 if(!a){h+=box(x,y,sw,sh,'volný slot',`border:2px dashed #b89b5e88;border-radius:10px;line-height:${sh}px`);continue}
-const e=E[a.k],fire=mine&&turn>1&&!a.hero&&e[3]&&P[1-t].m&&m.st>=e[4];
+const e=E[a.k],fire=mine&&turn>1&&!a.hero&&P[1-t].m&&strili(a);
 const cls=(!a.hero&&a.hp<=e[2]/2?'dmg ':'')+(fire?'ready ':'')+(mine&&!a.hero&&sel===a.j?'sel ':'')+(foe&&!a.hero?'tg':'');
-h+=box(x,y,sw,sh,card(a.c||a.k,cls,fire?`choose(${a.j})`:foe&&!a.hero?`aim(${a.j})`:'',`width:${sw}px;height:${sh}px`,(mine?`<button class="off" onclick="event.stopPropagation();unmount('${a.k}',${a.hero?-1:a.j})">Sundat</button>`:'')+(foe&&!a.hero?`<b class="hit">−${dmgOf(sel,a.j)}</b>`:'')+`${!a.hero&&a.hp<=e[2]/2?`<div class="pen">${e[3]?'Poškozeno: −1':'Poškozeno'}</div>`:''}<div class="cap">${e[0]}${a.hero?'':` ${a.hp}/${e[2]}`}${!a.hero&&e[3]&&a.hp<=e[2]/2?' (−1)':''}${mine&&e[3]?`<br>pára ${e[4]}`:''}</div>`))}
+h+=box(x,y,sw,sh,card(a.c||a.k,cls,fire?`choose(${a.j})`:foe&&!a.hero?`aim(${a.j})`:'',`width:${sw}px;height:${sh}px`,(mine?`<button class="off" onclick="event.stopPropagation();unmount('${a.k}',${a.hero?-1:a.j})">Sundat</button>`:'')+(foe&&!a.hero?`<b class="hit">−${dmgOf(sel,a.j)}</b>`:'')+`${!a.hero&&a.hp<=e[2]/2?`<div class="pen">${e[3]?'Poškozeno: −1':'Poškozeno'}</div>`:''}<div class="cap">${e[0]}${a.hero?'':` ${a.hp}/${e[2]}`}${!a.hero&&e[3]&&a.hp<=e[2]/2?' (−1)':''}${mine&&e[3]?a.od===turn?'<br>útočí až příští tah':`<br>pára ${e[4]}`:''}</div>`))}
 return h}
 function mid(){const p=P[t],J=moje();let h=`<h2>${phase=='over'?'Konec zápasu':me==null?'Hraje hráč '+(t+1):J?'Jsi na tahu':'Hraje soupeř'}</h2>`;
 if(phase=='over'&&me!=null)h+=`<p>${vitez()==2?'Remíza.':vitez()==me?'Vyhráváš.':'Prohráváš.'}</p>`;
