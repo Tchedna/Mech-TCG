@@ -19,10 +19,10 @@ Karetní souboj parních mechů 1v1. Web: https://mucker.cz/games/pod-tlakem/ (n
 
 ## Co chybí
 - M4 (Poskok) má vodoznak „Lumina“, Z11 (Hrudní plát) podpis „Jożalski“ (napodobenina podpisu J. Różalského). Vygenerovat znovu, pak teprve do přehledu her a zrušit noindex v `build.py`.
-- Zahrát ve dvou ze dvou domácností. Stránka má na začátku asi 65 souborů, ověřit, že to nevadí ochraně Wedosu.
+- Zahrát ve dvou ze dvou domácností. Z jedné IP ve dvou kartách ochrana Wedosu nezasáhla (2026-12-29).
 - Hráč 2 vyhrává asi 58 % náhodných partií (1449 z 2500), jeho balíček je nejspíš silnější.
 - Schopnosti nových hrdinů, stavba balíčku, prohlížení sbírky. Telefon neřešen.
 
 ## Denik
 2026-12-27 · Claude Code · hra přes internet (PHP místnosti), test dvou prohlížečů celou partií, nasazeno na mucker.cz/games/pod-tlakem/ · hotovo, čeká na zahrání ve dvou
-2026-12-29 · Claude Code · sloučena autorova verze ze tří zipů (efekty, poškození, fólie, hola) se sítí, přidané boostery a sbírka; test dvou prohlížečů celou partií, 2500 partií naprázdno · hotovo lokálně, čeká na nahrání na GitHub a web
+2026-12-29 · Claude Code · sloučena autorova verze ze tří zipů (efekty, poškození, fólie, hola) se sítí, přidané boostery a sbírka; test dvou prohlížečů celou partií, 2500 partií naprázdno · hotovo, na GitHubu a na mucker.cz; na živém webu dohraná celá partie ve dvou kartách, stavy shodné, žádný odmítnutý požadavek
