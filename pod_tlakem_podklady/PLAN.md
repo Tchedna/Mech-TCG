@@ -18,11 +18,13 @@ Karetní souboj parních mechů 1v1. Web: https://mucker.cz/games/pod-tlakem/ (n
 2. Nahrát změněné soubory z `web/` na server s PHP 8.1+, `index.html` vždy zvlášť a poslední. Přístup k FTP je v `ftpsync.json`, ten do gitu nepatří.
 
 ## Co chybí
-- M4 (Poskok) má vodoznak „Lumina“, Z11 (Hrudní plát) podpis „Jożalski“ (napodobenina podpisu J. Różalského). Vygenerovat znovu, pak teprve do přehledu her a zrušit noindex v `build.py`.
+- Z M4 (Poskok) odstraněné logo „Lumina“, nečitelný podpis a zbytek rámečku nahoře, ze Z11 (Hrudní plát) napodobený podpis (2026-12-29). U M4 zůstává starší rozmazané místo u paty stromu. Ověřit, že Lumina dovoluje použití bez loga, pak zrušit noindex v `build.py`.
 - Zahrát ve dvou ze dvou domácností. Z jedné IP ve dvou kartách ochrana Wedosu nezasáhla (2026-12-29).
-- Hráč 2 vyhrává asi 58 % náhodných partií (1449 z 2500), jeho balíček je nejspíš silnější.
+- Návrh schopností nových hrdinů čeká na schválení autorem: Kapitánka 2 výbavy za tah, Harpunářka přebytek po zničení dílu do trupu (pancíř platí), Zdravotnice vrátí hrdiny z padlého mecha do ruky, Havranář vybírá ze dvou vrchních karet.
+- Síla balíčků není jasná: podle stylu simulovaného hráče vyhrává hráč 2 asi 40 %, 58 % nebo 67 % partií.
 - Schopnosti nových hrdinů, stavba balíčku, prohlížení sbírky. Telefon neřešen.
 
 ## Denik
 2026-12-27 · Claude Code · hra přes internet (PHP místnosti), test dvou prohlížečů celou partií, nasazeno na mucker.cz/games/pod-tlakem/ · hotovo, čeká na zahrání ve dvou
 2026-12-29 · Claude Code · sloučena autorova verze ze tří zipů (efekty, poškození, fólie, hola) se sítí, přidané boostery a sbírka; test dvou prohlížečů celou partií, 2500 partií naprázdno · hotovo, na GitHubu a na mucker.cz; na živém webu dohraná celá partie ve dvou kartách, stavy shodné, žádný odmítnutý požadavek
+2026-12-29 · Claude Code · výhra na 6 bodů, automatický konec tahu, chat (`online/`), záznam partií (`online/api.php` do `zaznamy/`, přehled `hry.php`), vypnuté označování textu, obrázky M4 a Z11 bez loga a podpisu · testy ve dvou prohlížečích prošly, nasazeno na mucker.cz

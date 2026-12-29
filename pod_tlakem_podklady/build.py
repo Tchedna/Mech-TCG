@@ -33,5 +33,7 @@ w=jednou(w,KONEC,skripty+cti('online/lobby.html').replace('__M1__',re.search(r'"
  +"(async()=>{for(const k in FX)try{FX[k]=URL.createObjectURL(await(await fetch(FX[k])).blob())}catch(e){}})();\n"+KONEC)
 w=re.sub(r'src="(data/\w+\.js)"',lambda m:f'src="{soubor(m[1])}"',w)
 pis('web/index.html',w)
-for f in ('api.php','.htaccess','og.jpg'): shutil.copyfile('online/'+f,'web/'+f)
+os.makedirs('web/zaznamy')
+for f in ('api.php','hry.php','.htaccess','og.jpg','zaznamy/.htaccess'): shutil.copyfile('online/'+f,'web/'+f)
+pis('web/hry.php',jednou(cti('web/hry.php'),"'__JMENA__' => ''",', '.join(f"'{k}' => '{n}'" for k,n in re.findall(r"\b([MHZU]\d+):\['([^']+)'",z))))
 print('web/',sum(len(f) for _,_,f in os.walk('web')),'souborů')

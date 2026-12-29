@@ -2,7 +2,7 @@
 <meta name="claude:search" content="Testovací prototyp karetní hry s mechy Pod tlakem. Dva mechové s velkými ilustracemi, pára, zbraně a hrdinové; jeden člověk hraje za obě strany.">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;height:100vh;overflow:hidden;color:#f4ecd8;font:15px Alegreya,Georgia,serif;background:#15130f center/cover}
+body{margin:0;height:100vh;overflow:hidden;user-select:none;-webkit-user-select:none;color:#f4ecd8;font:15px Alegreya,Georgia,serif;background:#15130f center/cover}
 #g{position:absolute;left:50%;top:50%;width:1720px;height:720px}
 .a{position:absolute;box-sizing:border-box;text-align:center}
 .c{position:relative;aspect-ratio:5/7;background:center/cover;border:2px solid #b89b5e;border-radius:10px;cursor:pointer;box-sizing:border-box;flex:none}
@@ -86,7 +86,7 @@ if(part){part.hp-=d;say(`${E[part.k][0]} dostal ${d}`);if(part.hp<=0){en.parts.s
 else{en.hp-=d;say(`Trup dostal ${d}`)}
 if(w&&w.k=='Z6')en.st=Math.max(0,en.st-2);kill(1-t);if(Math.random()<risk)boom();end(true)}
 function whistle(){const p=P[t];if(p.drew||p.m.st<2)return;p.m.st-=2;sel=null;p.drew=true;draw(p);say(`Hráč ${t+1} zapískal a líznul kartu`);render()}
-const vitez=()=>{const w=[0,1].filter(i=>P[i].pts>=4||(!P[1-i].m&&!P[1-i].hg.length));return w.length>1?2:w.length?w[0]:-1};
+const vitez=()=>{const w=[0,1].filter(i=>P[i].pts>=6||(!P[1-i].m&&!P[1-i].hg.length));return w.length>1?2:w.length?w[0]:-1};
 function end(shot,klid){const p=P[t];sel=null;if(!shot)ev=null;if(p.m){const m=p.m;if((!shot||klid)&&m.heroes.includes('H5')){const x=m.parts.filter(x=>x.hp<E[x.k][2]).sort((a,b)=>a.hp/E[a.k][2]-b.hp/E[b.k][2])[0];if(x)x.hp=Math.min(E[x.k][2],x.hp+2)}if(m.st>10)boom()}
 const w=vitez();if(w>=0){phase='over';say(w==2?'Remíza':`Vyhrál hráč ${w+1}`)}else{t=1-t;turn++;begin()}render()}
 let maj=0;// čí karty se zrovna kreslí
@@ -101,7 +101,11 @@ if(!p.coal&&p.hand.some(k=>zk(k)=='U1'))return'Můžeš přiložit uhlí (+3 pá
 if(!p.eq&&p.hand.some(k=>zk(k)!='U1'&&can(k)))return'Můžeš přidat díl nebo hrdinu ze světlých karet.';
 if(foe&&m.parts.some(x=>E[x.k][3]&&m.st>=E[x.k][4]))return'Můžeš zaútočit svítící zbraní.';
 if(foe&&m.st>0)return'Můžeš narazit (tlačítko uprostřed), nebo ukončit tah.';
-return'Zbývá jen ukončit tah.'}
+return muze()?'Můžeš ještě spálit nebo líznout kartu, nebo ukončit tah.':'Nic dalšího zahrát nejde, tah končí sám.'}
+// Zbývá hráči ještě něco? Uhlí nebo spálení, výbava, líznutí, výstřel či náraz. Sundání vlastní karty se nepočítá.
+function muze(){const p=P[t],m=p.m;return!p.coal&&p.hand.length>0||p.hand.some(can)||!p.drew&&m.st>=2||turn>1&&!!P[1-t].m&&m.st>0}
+// Když nic nezbývá, tah po chvíli skončí sám. Od druhého tahu natlakuje, protože to je lepší než jen skončit.
+let konecT;function autoKonec(){clearTimeout(konecT);const uz=()=>phase=='play'&&moje()&&hraje()&&!busy&&!muze();if(uz())konecT=setTimeout(()=>{if(uz())turn>1&&P[t].m.st<=6?natlakuj():end(false)},1600)}
 let ac,out;
 function audio(){if(!ac){ac=new AudioContext();out=ac.createDynamicsCompressor();out.connect(ac.destination)}ac.resume();return ac}
 const hlasitost=v=>Math.min(1.4,v*au.volume*2.2);
@@ -194,7 +198,7 @@ function losuj(){const z=mix([...Object.keys(M),...Object.keys(E)].filter(k=>!HO
 function otevri(i){const b=losuj();pridej(i,b.map(c=>[c.k,c.f]));Balicek.otevri(b,me==null?`Hráč ${i+1}: `:'',()=>render())}
 function vyhra(){opened=true;otevri(vitez());render()}
 function side(i){maj=i;const p=P[i],m=p.m,o=i?885:0,mine=i==t&&phase=='play'&&moje(),foe=i!=t&&phase=='play'&&turn>1&&moje()&&sel!==null;
-let h=box(i?1490:40,590,190,100,`<h2>Hráč ${i+1}${i==me?' (ty)':''}: ${p.pts}/4</h2>${m?`<p>Pára ${m.st}${m.st>=9?', hrozí výbuch':''}</p><div class="st">${[...Array(10)].map((_,n)=>`<i class="${n<m.st?'f':''} ${n>7?'x':''}"></i>`).join('')}</div>`:''}`,dark+'padding:6px');
+let h=box(i?1490:40,590,190,100,`<h2>Hráč ${i+1}${i==me?' (ty)':''}: ${p.pts}/6</h2>${m?`<p>Pára ${m.st}${m.st>=9?', hrozí výbuch':''}</p><div class="st">${[...Array(10)].map((_,n)=>`<i class="${n<m.st?'f':''} ${n>7?'x':''}"></i>`).join('')}</div>`:''}`,dark+'padding:6px');
 const px=i?1375:255;
 h+=`<div class="a deck" data-n="Zbývá karet: ${p.d.length}" style="left:${px}px;top:582px;width:90px;height:126px">${card('R1','','','width:90px')}</div>`;
 if(i!=ja())h+=box(i?1265:355,610,80,90,p.hand.map((_,n)=>card('R1','','',`position:absolute;left:${n*8}px;width:46px;transform:rotate(${(n-p.hand.length/2)*4}deg)`)).join(''));
@@ -225,7 +229,7 @@ if(choosing()&&(J||phase!='deploy')){const list=phase=='pick'&&(J||!p.hg.length)
 h=box(0,150,1720,310,list.map(k=>card(k,phase=='pick'&&!p.hg.includes(k)?'used':'ready',!J?'':phase=='pick'?`pick('${k}')`:`deploy('${k}')`,'width:220px',`<div class="cap">${M[k][0]}, ${M[k][1]} b.</div>`)).join(''),'display:flex;gap:20px;justify-content:center')+mid().replace('left:803px;top:30px;width:114px;height:540px','left:710px;top:480px;width:300px;height:230px')}
 else{const f=p.hand.length-(p.fresh||0);h=side(0)+side(1)+mid()+`<div class="a" id="h">${(maj=ja(),p.hand).map((k,i)=>card(k,(can(k)?'':'used ')+(i>=f?'new':''),`play(${i})`,p.hand.length>8?'margin:0 -8px':'',(J&&phase=='play'&&!p.coal&&zk(k)!='U1'?`<button class="burn" onclick="event.stopPropagation();burn(${i})">Spálit +1</button>`:'')+(fee(k)?`<div class="cap">pára ${fee(k)}</div>`:''))).join('')}</div>`;p.fresh=0}
 const c=hint();if(c&&!choosing())h+=`<div class="a" id="co" style="left:590px;top:1px;width:540px;height:28px">${c}</div>`;
-$('#g').innerHTML=h;
+$('#g').innerHTML=h;autoKonec();
 if(phase=='pick'&&hraje()&&!sbirka(ja()).length)otevri(ja())}
 function fit(){$('#g').style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1720,innerHeight/720)})`}
 addEventListener('resize',fit);

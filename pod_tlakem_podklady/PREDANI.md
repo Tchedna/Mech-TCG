@@ -76,6 +76,13 @@ Bez, Cosmos, Reverse, Tinsel, Ice (= led), Lepty (= Zlaté lepty), Holo (snímky
 - Online je propojené: soupeř vidí útoky, poškození i fólie. Soupeřova ruka je zakrytá, ale v datech pořád je.
 - Během animace nejde klikat na stůl. Dřív šlo tlačítkem Ukončit tah přeskočit soupeře.
 
+## Pravidla, chat a záznam partií (29. 12., odpoledne)
+- Vyhrává se na 6 bodů (dřív 4). Hangár má nejvýš 6 bodů, takže je většinou potřeba zničit všechny soupeřovy mechy.
+- Když hráč nemůže nic zahrát (spálit, přidat, líznout, vystřelit ani narazit), tah po chvíli skončí sám. Od druhého tahu přitom natlakuje +2.
+- Po síti je chat: tlačítko vpravo nahoře nebo Enter, Escape zavře.
+- Text na stole nejde označit myší, v chatu a u odkazu pro soupeře ano.
+- Partie po síti se ukládají, přehled je na https://mucker.cz/games/pod-tlakem/hry.php (bez jmen, IP adres, karet v ruce a chatu).
+
 ## Chybí
 - Schopnosti Kapitánky, Harpunářky a dvou nováčků (a jména nováčků), holo Kapitánky čeká na nový klip.
 - Střela z děla a kulometu je zase kreslený proužek, i-strela.webp se nepoužívá. Nejspíš se ztratila při slučování jako HOLE.
