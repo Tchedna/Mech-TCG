@@ -1,12 +1,12 @@
 # Pod tlakem: sloučené předání (29. 12. 2026)
-Claude: přečti tohle a PRAVIDLA.md, mluv česky. Režimy: KONCEPT / PROTOTYP / BUILD / BRAINSTORM. Art je na prvním místě.
+Claude: přečti tohle, PRAVIDLA.md a PLAN.md (jak funguje síť, nasazení, deník), mluv česky. Režimy: KONCEPT / PROTOTYP / BUILD / BRAINSTORM. Art je na prvním místě.
 
 ## Jeden společný zdroj
 Platí složka `pod_tlakem_podklady/` na https://github.com/Tchedna/Mech-TCG (větev main). Nahrazuje všechny zipy. Před prací vždy stáhnout poslední stav, po práci nahrát zpátky.
 Autor pracuje ve dvou chatech (efekty / zbytek).
 Upravovat jen zdroj.html, assets/, data/ a online/ a pak `python build.py` -> hra.html (dva u jednoho PC) + web/ (hra přes internet). Otevírání boosteru je teď součást obou, balicek.html už nevzniká.
 prehled_foilu.html je samostatná zkušební stránka (generována jednorázově, build.py ji nepřegeneruje).
-Než začne druhý chat pracovat, dát mu vždy poslední zip; na stejném souboru nepracovat souběžně.
+Než začne druhý chat pracovat, stáhnout mu poslední stav z GitHubu; na stejném souboru nepracovat souběžně. Zipy v kořeni repozitáře jsou staré, nepoužívat.
 
 ## Co bylo sloučeno (PROTOTYP, čeká na otestování)
 - Z efektové větve: pravidla, útoky, videa, zvuky, poškození.
@@ -15,7 +15,7 @@ Než začne druhý chat pracovat, dát mu vždy poslední zip; na stejném soubo
 
 ## Přehled fólií (uhlí U1 + komisařka v korzetu)
 Bez, Cosmos, Reverse, Tinsel, Ice (= led), Lepty (= Zlaté lepty), Holo (snímky H8).
-- Tinsel: svislé proužky za postavou, ze starého nepoužitého vzoru v kódu; ve hře zatím NENÍ. Čeká na potvrzení.
+- Tinsel: svislé proužky za postavou, ze starého nepoužitého vzoru v kódu; ve hře už je (karta Epic v boosteru), čeká na hodnocení autora.
 - Masky pro U1 a korzet vytvořeny automaticky (GrabCut + hrany), mohou mít nepřesné okraje.
 - Holo H8 je ve hře vedené jako „Kapitánka“; H3 Komisařka má ve hře dál kabát.
 - Stříbrný a Galaxie v přehledu nejsou (autor je nejmenoval), ve hře zůstávají.
@@ -83,6 +83,19 @@ Bez, Cosmos, Reverse, Tinsel, Ice (= led), Lepty (= Zlaté lepty), Holo (snímky
 - Text na stole nejde označit myší, v chatu a u odkazu pro soupeře ano.
 - Partie po síti se ukládají, přehled je na https://mucker.cz/games/pod-tlakem/hry.php (bez jmen, IP adres, karet v ruce a chatu).
 
+## Návrh nových hrdinů (29. 12., KONCEPT, čeká na schválení autorem, ve hře není)
+- Kapitánka: můžeš přidat 2 výbavy za tah (opice s klíčem montuje za ni).
+- Harpunářka: co zbude po zničení dílu, projde do trupu, pancíř platí.
+- Zdravotnice (zrzka): když mech padne, hrdinové se ti vrátí do ruky. Červený kříž na rukávu přebarvit, znak je chráněný zákonem.
+- Havranář (děda s havranem): na začátku tahu si vyber jednu ze dvou vrchních karet.
+- Simulace: všichni čtyři vycházejí zhruba stejně silní jako dnešní hrdinové. Moc silné byly Harpunářka, která pancíř ignoruje, a Zdravotnice s opravou trupu +1 za tah (68 až 76 % výher).
+- K rozhodnutí: hrdinů by bylo 9 a míst v balíčku je 5. Doporučení: každý si před hrou vybere 5 z 9, na výběr mají všichni stejné.
+
+## Opravené obrázky (29. 12.)
+- M4 (Poskok): pryč logo Lumina, čmáranice vedle něj a zbytek rámečku nahoře, i ve vrstvě pro fólii Lepty. Zůstává starší rozmazané místo u paty stromu.
+- Z11 (Hrudní plát): pryč napodobený podpis.
+- Autor ověří, jestli Lumina dovoluje obrázek používat bez loga.
+
 ## Chybí
-- Schopnosti Kapitánky, Harpunářky a dvou nováčků (a jména nováčků), holo Kapitánky čeká na nový klip.
+- Holo Kapitánky čeká na nový klip.
 - Střela z děla a kulometu je zase kreslený proužek, i-strela.webp se nepoužívá. Nejspíš se ztratila při slučování jako HOLE.
