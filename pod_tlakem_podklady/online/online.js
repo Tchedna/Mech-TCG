@@ -4,10 +4,11 @@
 const lobby = document.getElementById('lo'), hlaska = document.getElementById('hl');
 const kresli = render;
 let kod = new URLSearchParams(location.search).get('m') || '', token = '';
+hraje = () => me != null && lobby.hidden;
 let rev = -1, posl = '', bezi = null, znovu = false;
 
 const cekej = ms => new Promise(r => setTimeout(r, ms));
-const stav = () => ({ P, t, turn, phase, log: log.slice(0, 8), tg, first, opened });
+const stav = () => ({ P, t, turn, phase, log: log.slice(0, 8), tg, first, opened, ev });
 // Zaměření cíle ani odehraná animace líznutí nestojí za dotaz na server.
 const otisk = () => JSON.stringify(stav(), (k, v) => k == 'tg' || k == 'fresh' ? undefined : v);
 const klic = () => 'podtlakem:' + kod;
@@ -50,13 +51,17 @@ async function odesli() {
 }
 
 function prijmi(r) {
+  const prvni = rev < 0, mechove = P.map(p => p.m?.k);
   rev = r.rev; me = r.i;
   if (!r.stav) {
     if (me == 0 && r.plno) { lobby.hidden = true; first = Math.random() < .5 ? 0 : 1; init() }
     else ukaz(me == 0 ? 'cekam' : 'rozdava');
     return;
   }
-  ({ P, t, turn, phase, log, tg, first, opened } = r.stav);
+  ({ P, t, turn, phase, log, tg, first, opened, ev = null } = r.stav);
+  // Po načtení stránky se starý výstřel nepřehrává.
+  sel = null; if (prvni) videno = ev?.n;
+  else if (P.some((p, i) => p.m && p.m.k != mechove[i])) pozadi();
   posl = otisk(); lobby.hidden = true; kresli(); titulek();
 }
 
