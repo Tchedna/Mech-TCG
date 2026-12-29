@@ -14,7 +14,7 @@ const CEKANI = 20;
 const PRYC = 45;         // po kolika sekundách bez dotazu je hráč odpojený
 const MAX_MIST = 500;
 const MAX_ZAZNAMU = 2000;
-const FAZE = ['pick', 'first', 'deploy', 'play', 'over'];
+const FAZE = ['pick', 'first', 'deploy', 'havran', 'play', 'over'];
 
 function odpovez(array $data, int $http = 200): never {
     http_response_code($http);

@@ -1,0 +1,45 @@
+[
+ {
+  "zvuk": "medved",
+  "soubor": "Bear growl.ogg",
+  "stranka": "https://commons.wikimedia.org/wiki/File:Bear_growl.ogg",
+  "Credit": "Own work",
+  "Artist": "Shizhao",
+  "LicenseShortName": "CC BY 3.0",
+  "LicenseUrl": "https://creativecommons.org/licenses/by/3.0"
+ },
+ {
+  "zvuk": "srdce",
+  "soubor": "Heartbeat mitral valve 150 bpm.ogg",
+  "stranka": "https://commons.wikimedia.org/wiki/File:Heartbeat_mitral_valve_150_bpm.ogg",
+  "Credit": "http://www.pdsounds.org/audio/download/158/heartbeat_mitral_valve_150bpm.mp3\n\nPDSounds description: http://www.pdsounds.org/sounds/heartbeat_mitral_valve_150_bpm\nTransferred by Fæ",
+  "Artist": "ezwa",
+  "LicenseShortName": "Public domain"
+ },
+ {
+  "zvuk": "kanec",
+  "soubor": "Pig grunt - Erdie.ogg",
+  "stranka": "https://commons.wikimedia.org/wiki/File:Pig_grunt_-_Erdie.ogg",
+  "Credit": "This media file comes from Freesound.org, a collection of Creative Commons licensed audio samples.\nFor more information, please see their official website www.freesound.org",
+  "Artist": "erdie",
+  "LicenseShortName": "CC BY 3.0",
+  "LicenseUrl": "https://creativecommons.org/licenses/by/3.0"
+ },
+ {
+  "zvuk": "bic",
+  "soubor": "Whip-sound.ogg",
+  "stranka": "https://commons.wikimedia.org/wiki/File:Whip-sound.ogg",
+  "Credit": "http://soundbible.com/1150-Whip.html",
+  "Artist": "Mike Koenig",
+  "LicenseShortName": "CC BY 3.0",
+  "LicenseUrl": "https://creativecommons.org/licenses/by/3.0"
+ },
+ {
+  "zvuk": "havran",
+  "soubor": "Yellowstone sound library - Common Raven - 001.mp3",
+  "stranka": "https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Common_Raven_-_001.mp3",
+  "Credit": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-raven.htm",
+  "Artist": "NPS/David Restivo",
+  "LicenseShortName": "Public domain"
+ }
+]

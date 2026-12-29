@@ -6,7 +6,7 @@ def pis(f,s): open(f,'w',encoding='utf-8',newline='\n').write(s)
 def jednou(s,a,b):
     assert s.count(a)==1,(s.count(a),a); return s.replace(a,b)
 z=cti('zdroj.html'); KONEC='</script></html>'
-skripty='</script>\n<script src="data/balicek_data.js"></script>\n<script src="data/balicek.js"></script>\n'
+skripty='</script>\n<script src="data/efekty.js"></script>\n<script src="data/balicek_data.js"></script>\n<script src="data/balicek.js"></script>\n'
 
 # hra.html: obrázky, videa a zvuky uvnitř, data/ se načítá za běhu
 s=re.sub(r'@@([\w.-]+)@@',lambda m:base64.b64encode(open('assets/'+m[1],'rb').read()).decode(),z)
@@ -33,6 +33,9 @@ w=jednou(w,KONEC,skripty+cti('online/lobby.html').replace('__M1__',re.search(r'"
  +"(async()=>{for(const k in FX)try{FX[k]=URL.createObjectURL(await(await fetch(FX[k])).blob())}catch(e){}})();\n"+KONEC)
 w=re.sub(r'src="(data/\w+\.js)"',lambda m:f'src="{soubor(m[1])}"',w)
 pis('web/index.html',w)
+# Seznam všech karet z týchž dat, ať sedí s hrou. Nové karty jsou jen očíslované.
+radek=lambda n: re.search(rf'^const {n}=\{{.*?\}};$',w,re.M|re.S)[0]
+pis('web/karty.html',cti('online/karty.html').replace('/*DATA*/','\n'.join(radek(n) for n in 'AME')))
 os.makedirs('web/zaznamy')
 for f in ('api.php','hry.php','.htaccess','og.jpg','zaznamy/.htaccess'): shutil.copyfile('online/'+f,'web/'+f)
 pis('web/hry.php',jednou(cti('web/hry.php'),"'__JMENA__' => ''",', '.join(f"'{k}' => '{n}'" for k,n in re.findall(r"\b([MHZU]\d+):\['([^']+)'",z))))

@@ -17,16 +17,37 @@ Karetní souboj parních mechů 1v1. Web: https://mucker.cz/games/pod-tlakem/ (n
 1. `python build.py`
 2. Nahrát změněné soubory z `web/` na server s PHP 8.1+, `index.html` vždy zvlášť a poslední. Přístup k FTP je v `ftpsync.json`, ten do gitu nepatří.
 
+## Testy a nahrávání (mimo repozitář)
+`C:\tools\pod-tlakem\` na Zedově PC, postup v tamním `README.md`: `nahraj.sh` (nahrání a kontrola proti webu), `testy/` (celá partie po síti, karty proti textům, překrývání, simulace vyváženosti).
+
+## Vyváženost (změřeno 29. 12. 2026; body 1 až 3 jsou ve hře)
+Simulace s novým vykládáním, rozumný hráč. Skuteční hráči hrají kratší partie (dvě zkušební 27 a 34 tahů), takže čísla brát jako směr, ne jako přesnou předpověď. Body 1 a 2 patří k sobě: samotný bod 1 dá hráči 2 výhru v 65 % partií, samotný bod 2 v 38 %. Před úpravami měl hráč 2 49 %, po všech třech 54 %, začínající 49 %, čerstvá zbraň aspoň jednou vystřelí v 87 % (dřív 14 %), partie má obvykle 34 tahů (dřív 55).
+1. HOTOVO. Na zbraň, která ještě nemůže střílet, nejde mířit: aspoň jednou vystřelí 86 % vyložených zbraní místo 14 %, partie 36 tahů místo 54, nedohraných 0 místo 6 %. Úprava `skryt`.
+2. HOTOVO. Rotační kulomet: bonus páry +1 místo +2 za stupeň, Parní buchar bere 1 páru, Čtyřdělo 6 poškození, Kulomet v hangáru a Pěst 5: hráč 2 vyhrává 54 % místo 65 %. Úprava `karty3`, měřená společně s bodem 1.
+3. HOTOVO. Druhý hráč na začátku +2 páry a karta navíc místo +1 páry: začínající vyhrává 49 % místo 56 %. Úprava `start`.
+Po zákazu míchání odhozu (29. 12., měřeno až po bodech 1 až 3): hráč 2 vyhrává 44 % místo 54 %, začínající 52 %, balíček je prázdný ve 45 % tahů, partie 32 tahů, výbuchů 1,8 na partii místo 0,4. Asi 1 partie ze 700 se zasekla. VYŘEŠENO 29. 12.: rez (`rez()`) a Rotační kulomet s poškozením 7. Teď hráč 2 vyhrává 51 % (rozumný hráč) a 48 % (náhodný), začínající 52 %, zaseknutých 0 ze 138 000, partie 31 tahů.
+   Kdo první přijde o mecha a má další, vyhraje 30 %; férový závod ze stavu 2:3 na mechy by dal 31 %, ve skutečných partiích 2 ze 7. Zkoušeno pomoci prohrávajícímu: +3 páry a 2 karty 33 %, zachráněné díly z vraku 33 %, +3 trup novému mechovi 40 % (ale hráč 2 klesne na 41 %). Nic z toho ve hře není.
+4. NEUDĚLÁNO. Mechové: trojbodoví (Koloss, Mech 4, Mech 6) jsou nejsilnější, Kosec, Poskok a Mech 10 nejslabší; samotná změna trupu to srovná jen částečně. Úprava `mechy1`.
+5. Zamítnuto měřením: dva výstřely za tah, na druhý skoro nikdy není pára.
+
 ## Co chybí
 - Z M4 (Poskok) odstraněné logo „Lumina“, nečitelný podpis a zbytek rámečku nahoře, ze Z11 (Hrudní plát) napodobený podpis (2026-12-29). U M4 zůstává starší rozmazané místo u paty stromu. Ověřit, že Lumina dovoluje použití bez loga, pak zrušit noindex v `build.py`.
 - Zahrát ve dvou ze dvou domácností. Z jedné IP ve dvou kartách ochrana Wedosu nezasáhla (2026-12-29).
-- Návrh schopností nových hrdinů čeká na schválení autorem: Kapitánka 2 výbavy za tah, Harpunářka přebytek po zničení dílu do trupu (pancíř platí), Zdravotnice vrátí hrdiny z padlého mecha do ruky, Havranář vybírá ze dvou vrchních karet.
+- 14 nových mechů má zatím jen čísla, jména doplní autor. Kapitánka není hotová, ve hře není. Podrobnosti v `PREDANI.md`.
+- Kočka (Veterán) a daman (Sersej) mají vypočítaný zvuk, čekají na nahrávku.
 - Síla balíčků není jasná: podle stylu simulovaného hráče vyhrává hráč 2 asi 40 %, 58 % nebo 67 % partií.
-- Schopnosti nových hrdinů, stavba balíčku, prohlížení sbírky. Telefon neřešen.
+- Stavba balíčku, prohlížení sbírky. Telefon neřešen.
 
 ## Denik
 2026-12-27 · Claude Code · hra přes internet (PHP místnosti), test dvou prohlížečů celou partií, nasazeno na mucker.cz/games/pod-tlakem/ · hotovo, čeká na zahrání ve dvou
 2026-12-29 · Claude Code · sloučena autorova verze ze tří zipů (efekty, poškození, fólie, hola) se sítí, přidané boostery a sbírka; test dvou prohlížečů celou partií, 2500 partií naprázdno · hotovo, na GitHubu a na mucker.cz; na živém webu dohraná celá partie ve dvou kartách, stavy shodné, žádný odmítnutý požadavek
 2026-12-29 · Claude Code · výhra na 6 bodů, automatický konec tahu, chat (`online/`), záznam partií (`online/api.php` do `zaznamy/`, přehled `hry.php`), vypnuté označování textu, obrázky M4 a Z11 bez loga a podpisu · testy ve dvou prohlížečích prošly, nasazeno na mucker.cz
+2026-12-29 · Claude Code · zkušební verze: noví hrdinové Harpunářka, Zdravotnice, CGJ a Vlkař s výběrem 5 z 9, mech Zvon, obrázky bez rudých hvězd, Kapitánka vyndaná; testy klikáním, dva prohlížeče celou partií, 2378 partií naprázdno bez chyby · NESCHVÁLENO, jen na mucker.cz/games/pod-tlakem-test/, necommitnuto
+2026-12-29 · Claude Code · zkušební verze: 14 nových mechů (jen čísla), seznam karet `karty.html`, efekty navíc `data/efekty.js`, Harpunářka je Sersej, poškozené karty ze sdílených videí (30 na 60 snímků na 3440x1440) · testy schopností, 2323 partií naprázdno, celá partie po síti ve dvou prohlížečích · NESCHVÁLENO, jen na zkušební adrese, necommitnuto
 2026-12-29 · Claude Code · hlavní hra: kouř a oheň na poškozených kartách ze tří sdílených videí místo až 22 (na 3440x1440 z 30 na 60 snímků), nasazeno na mucker.cz · hotovo
+2026-12-29 · Claude Code · zkušební verze: Sersej má nový obrázek (žena s damanem), její staré holo už nepadá, čekajícímu hráči mechové při výběru nepřetékají · NESCHVÁLENO, necommitnuto
+2026-12-29 · Claude Code · zkušební verze: nově namontovaná zbraň střílí až v dalším tahu, Mechanička opravuje trup mecha o 2 · testy klikáním, celá partie po síti, 145 000 simulovaných partií · NESCHVÁLENO pro hlavní hru, necommitnuto
+2026-12-29 · Claude Code · zkušební verze: zvuk každého hrdiny při nasazení podle zvířete z obrázku (`zvuky.py`) · test spuštění u všech devíti, i po síti; poslech na člověku · NESCHVÁLENO, necommitnuto
 2026-12-29 · Claude Code · hlavní hra: nově namontovaná zbraň střílí až v dalším tahu, Mechanička opravuje trup mecha o 2 místo dílu · testy klikáním a celá partie po síti, nasazeno na mucker.cz · hotovo
+2026-12-29 · Claude Code · zkušební verze: vykládání bez limitu karet (jen pára a nosnost), Čtyřdělo zvyšuje soupeři riziko výbuchu, hudební podkres `hudba.py`, ruka nepřekrývá stůl, Kosec a Zvon dělají, co mají napsané; návrhy k vyváženosti výše · 1 milion útoků proti textům karet bez neshody, 380 terčů klikáním, 480 rozložení bez překryvu, celá partie po síti · NESCHVÁLENO, necommitnuto, záloha v C:\tools\pod-tlakem
+2026-12-29 · Claude Code · zkušební verze: vyváženost 1 až 3 (na novou zbraň nejde mířit, nová čísla pěti zbraní, náskok druhého hráče), mech Mechintoš, sundání karty za 1 páru, odhoz se nemíchá zpátky do balíčku, rez po dojití karet, Rotační kulomet 7, pět hrdinů se skutečnými nahrávkami, seznam karet v PDF, nápověda nenabízí líznutí bez páry · 7,1 milionu porovnání s texty karet bez neshody, klikací testy, celá partie po síti, 1945 partií naprázdno, přes 300 000 simulovaných · Zed zkušební verzi povýšil na hlavní: nasazeno na mucker.cz/games/pod-tlakem/ a na GitHubu

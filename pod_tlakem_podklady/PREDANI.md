@@ -71,7 +71,7 @@ Bez, Cosmos, Reverse, Tinsel, Ice (= led), Lepty (= Zlaté lepty), Holo (snímky
 - Fólie nahradí stejnou základní kartu, balíček má pořád 20. Když je karta v balíčku víckrát (uhlí, Pěst, Kulomet), nese jedna fólie jen jednu kopii. Když jich hráč na stejnou kartu má víc, platí nejvzácnější.
 - Bez boosteru nemá žádná karta fólii ani holo. Přepínač fólií při zvětšení a tlačítko Holo karty jsou jen v hra.html, po síti ne.
 - Reverse, Tinsel a Reliéf jsou do hry převzaté z prehled_foilu.html beze změny shaderu. Tinsel autor ještě nehodnotil.
-- Tajná karta je zatím vždy holo Veterán, nebo uhlí. Další se přidá do seznamu HOLO v data/booster.js (potřebuje data/holo_<karta>.js a náhled v holo_nahledy.js).
+- Tajná karta je na webu vždy holo Veterán, nebo uhlí. Další se přidá do seznamu HOLO v data/booster.js (potřebuje data/holo_<karta>.js a náhled v holo_nahledy.js).
 - Balíčky hráče 1 a 2 se liší v 5 kartách. Fólie na kartu, kterou balíček nemá, čeká ve sbírce.
 - Online je propojené: soupeř vidí útoky, poškození i fólie. Soupeřova ruka je zakrytá, ale v datech pořád je.
 - Během animace nejde klikat na stůl. Dřív šlo tlačítkem Ukončit tah přeskočit soupeře.
@@ -83,13 +83,41 @@ Bez, Cosmos, Reverse, Tinsel, Ice (= led), Lepty (= Zlaté lepty), Holo (snímky
 - Text na stole nejde označit myší, v chatu a u odkazu pro soupeře ano.
 - Partie po síti se ukládají, přehled je na https://mucker.cz/games/pod-tlakem/hry.php (bez jmen, IP adres, karet v ruce a chatu).
 
-## Návrh nových hrdinů (29. 12., KONCEPT, čeká na schválení autorem, ve hře není)
-- Kapitánka: můžeš přidat 2 výbavy za tah (opice s klíčem montuje za ni).
-- Harpunářka: co zbude po zničení dílu, projde do trupu, pancíř platí.
-- Zdravotnice (zrzka): když mech padne, hrdinové se ti vrátí do ruky. Červený kříž na rukávu přebarvit, znak je chráněný zákonem.
-- Havranář (děda s havranem): na začátku tahu si vyber jednu ze dvou vrchních karet.
-- Simulace: všichni čtyři vycházejí zhruba stejně silní jako dnešní hrdinové. Moc silné byly Harpunářka, která pancíř ignoruje, a Zdravotnice s opravou trupu +1 za tah (68 až 76 % výher).
-- K rozhodnutí: hrdinů by bylo 9 a míst v balíčku je 5. Doporučení: každý si před hrou vybere 5 z 9, na výběr mají všichni stejné.
+## Velká aktualizace (29. 12. večer): bývalá zkušební verze je hlavní
+Zed ji 29. 12. povýšil na hlavní: běží na https://mucker.cz/games/pod-tlakem/ a je na GitHubu (main). Předchozí hlavní verze je commit 15db684. Jména a hodnoty označené níž jako návrh může autor dál měnit.
+- Noví hrdinové: H7 Sersej (co zbude po zničení dílu, projde do trupu, pancíř platí), H9 Zdravotnice (když mech padne, hrdinové se vrátí do ruky), H10 CGJ, děda s havranem (na začátku tahu vybírá jednu ze dvou vrchních karet, fáze `havran`), H11 Vlkař (náraz ignoruje pancíř).
+- Nový mech: M7 Zvon, 2 body, trup 13, pancíř 1, nosnost 9 (když padne, soupeř ztratí všechnu páru).
+- Jména a schopnosti Vlkaře a Zvonu navrhl Claude, autor je ještě neviděl.
+- Kapitánka (H8, korzet) NENÍ hotová, proto ve hře, v boosterech ani v galerii není. Původní návrh (2 výbavy za tah) už nemá smysl, vykládat se teď smí bez omezení; vymyslet jí jinou schopnost. Její podklady v assets/ a data/ zůstaly.
+- Každý si před hrou vybere 5 z 9 hrdinů, výchozí je původní pětka. Výběr se pamatuje v prohlížeči. Balíček se rozdá až po potvrzení hangáru.
+- Zdravotnice a CGJ padají v boosteru jen v tajném slotu jako holo (HOLO v data/booster.js). Sersej, Vlkař a Zvon holo nemají, padají v ostatních slotech.
+- Obrázky: Sersej je žena s parní puškou a damanem (`H7-e4728f12.webp`, nahradila ženu s harpunou a obrněným zvířetem). Staré holo Sersej (`data/holo_H7.js`) ukazuje původní postavu, proto se nepoužívá, nové dodá autor. Základní art Zdravotnice a CGJ je 25. snímek jejich hola (600x840), lepší rozlišení dodá autor.
+- Rudé hvězdy jsou zkusmo pryč: Komisařka (čepice), Čepel (rameno), Zdravotnice (baret a mech, i ve všech 48 snímcích hola), Kapitánka (čepice v H8-zaklad a H8-vyrez, ve starém holu H8 zůstaly). Dvouhlavý orel na mechovi Zdravotnice a železný kříž Vlkaře zůstávají.
+- Červený kříž na pásce Zdravotnice je přebarvený na zelený, znak je chráněný zákonem.
+- Soubory holo_DEDA.js a holo_ZDRAV.js se jmenují holo_H10.js a holo_H9.js.
+- Zbraň namontovaná v tomhle tahu ještě nestřílí (zadal Zed 29. 12.). Díl si pamatuje tah montáže v `od`, rozhoduje `strili()` ve zdroj.html. Náraz to neomezuje.
+- Mechanička (H5) opravuje trup mecha o 2, když hráč neútočí (zadal autor 29. 12.).
+- Vykládat jde za tah tolik dílů a hrdinů, kolik dovolí pára a nosnost (zadal Zed 29. 12.), rozhoduje `can()`. Uhlí nebo spálení zůstává jedno za tah.
+- Čtyřdělo (Z5, poškození 6): dokud ho má hráč namontované, soupeři v přetlaku stoupne riziko výbuchu o 25 % (9 párů 50 %, 10 párů 75 %), počítá `riziko()`. Kartu vybral Claude, zadání bylo „zkusmo“.
+- Vyváženost (zadal Zed 29. 12., návrhy 1 až 3 z PLAN.md): na zbraň z minulého soupeřova tahu nejde mířit (`kryta()`, hlídá ji i `shoot()`); Rotační kulomet má bonus páry jako ostatní zbraně, Parní buchar bere 1 páru, Čtyřdělo má poškození 6, Kulomet v hangáru a Pěst 5; druhý hráč začíná s +2 párami a kartou navíc. Popisky „zásahy po 2“ u kulometů zmizely, s novými čísly neplatily.
+- Mechintoš (M22, zadal Zed 29. 12., hodnoty a schopnost navrhl Claude): 2 body, trup 14, pancíř 1, nosnost 9. Když mu vybuchne kotel, dostane stejně i soupeř (`boom()`, k přehrání `ev.y`). Vypadá jako první Macintosh, záměrně bez loga Applu.
+- Sundání dílu nebo hrdiny stojí 1 páru (zadal Zed 29. 12., ať si hráč rozmyslí, co nasadí), `unmount()`. Karta jde do odhozu jako dřív.
+- Prázdný balíček zůstane prázdný (zadal Zed 29. 12.), odhoz se zpátky nemíchá: `draw()`, `lizne()`. Dřív se po dolíznutí zamíchal celý odhoz.
+- Rez (schválil Zed 29. 12.): když oběma dojde balíček i ruka, ztratí mech na tahu na konci tahu 1 trup, rozhoduje `rez()`, k přehrání `ev.z`. Pojistku 10 tahů a zákaz opravy Mechaničkou přidal Claude, bez nich se partie dál zasekávaly. Rotační kulomet má kvůli prázdným balíčkům poškození 7.
+- Nápověda nad stolem nabízí jen to, co opravdu jde. Dřív psala „spálit nebo líznout“, i když na líznutí nebyla pára.
+- Opravené schopnosti: Kosec dává v červené zóně +1 i při nárazu; po pádu Zvonu má střelec 0 páry, i když mu zároveň vybuchne kotel.
+- Hudba: `hudba.py` skládá 90 s smyčku do `assets/hudba.mp3` (není to nahrávka). Hraje po prvním kliku ve hře, vypnutí se pamatuje (`podtlakem:ticho`), vlastní vybraná hudba má přednost.
+- Rozložení stolu: horní část končí na 540, ruka začíná na 566. Rozměry jsou na třech místech: `side()` a `pos()` ve zdroj.html, `misto()` v data/efekty.js. Ruku umisťuje `mistoRuky()`.
+- Zvuky hrdinů při nasazení (`EFEKTY.hlasy` v data/efekty.js): Veterán kocour, Komisařka bič, Topič kanec, Mechanička sova, Dělostřelkyně medvěd, Sersej daman, CGJ havran, Vlkař vlci, Zdravotnice tlukot srdce. Počítá je `zvuky.py` do `assets/z-*.mp3`, nejsou to nahrávky; skutečnou nahrávku stačí dát pod stejné jméno. Od 29. 12. večer jsou havran, medvěd, kanec (prase), bič a srdce sestříhané nahrávky z Wikimedia Commons (`nahravky/`, autoři a licence v `zdroje.json`, u CC BY je uvádí `online/karty.html`). Sova a vlk se autorům líbí, zůstávají. Kočka a daman čekají na nahrávku.
+- Čtrnáct nových mechů z autorova release `mechovePROmucker`: M8 až M21, ve hře „Mech 1“ až „Mech 14“. Jména doplní autor, čísla sedí se seznamem karet. Hodnoty a schopnosti navrhl Claude, jsou v `const M` ve zdroj.html. Z pěti obrázků je odstraněná značka Ai.
+- Pravidla, která se kvůli nim počítají na jednom místě: `riziko()` (výbuch), `cenaN()` a `jdeN()` (náraz), `cenaL()` (líznutí).
+- Seznam karet v PDF: `pod-tlakem-karty.pdf` vedle `karty.html`, vyrábí ho `C:\tools\pod-tlakem\testy\pdf-karty.js` po `build.py`; po změně karet udělat znovu a zvednout `?v=` v `online/karty.html`.
+- Seznam karet: `online/karty.html`, `build.py` do něj vloží data ze zdroj.html, takže sedí s hrou. https://mucker.cz/games/pod-tlakem/karty.html
+- Efekty navíc (experiment): celé v `data/efekty.js`, ladí se v `EFEKTY` nahoře. Jen kreslí: porovnávají stav stolu před tahem a po něm, pravidla ani síť nemění, oba hráči vidí totéž. Vypínají se tlačítkem Efekty nebo `?fx=0`, při nastavení „omezit pohyb“ jsou vypnuté samy. Když počítač nestíhá, uberou rozlišení a částice.
+- Co efekty umí: počasí na bojišti podle pozadí (déšť, sníh, mlha, bouřka), tlakové vlny, nástup mecha pádem, díly na řetězech a svařování, hořící uhlí, zpomalení a najetí kamery při velkém zásahu, rozpad mecha i dílu na střepy z jeho obrázku, výhra a prohra.
+- Kouř, zkrat a oheň na poškozených kartách se kreslí ze tří sdílených videí (`ozivPlatna` ve zdroj.html). Dřív běželo až 22 videí naráz a hra na 3440x1440 spadla z 60 na 30 snímků.
+- Simulace po přidání mechů (88 000 partií, dva styly hráče): noví mechové za 3 body 53 až 64 % výher, za 2 body 42 až 57 %, za 1 bod 45 až 49 %. Původní: Koloss 56 až 74 %, Stará bába 60 %, ostatní 44 až 51 %. Hrdinové 46 až 54 %.
+- Po každém nasazení dají oba hráči F5, jinak může mít každý jiná pravidla.
 
 ## Opravené obrázky (29. 12.)
 - M4 (Poskok): pryč logo Lumina, čmáranice vedle něj a zbytek rámečku nahoře, i ve vrstvě pro fólii Lepty. Zůstává starší rozmazané místo u paty stromu.

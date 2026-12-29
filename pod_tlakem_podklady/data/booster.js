@@ -9,4 +9,4 @@ const BOOSTER=[
 {r:'Mytická',f:['gal'],t:1},
 {r:'Tajná',f:['hol'],t:2}];
 // Hratelné karty, které mají holo (data/holo_<karta>.js a náhled v data/holo_nahledy.js). Padají jen v tajném slotu.
-const HOLO=['H1','U1'];
+const HOLO=['H1','H9','H10','U1'];

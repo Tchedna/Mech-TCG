@@ -1,0 +1,31 @@
+<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pod tlakem: seznam karet</title>
+<meta name="robots" content="noindex">
+<script src="/consent.js?v=20261211"></script>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:28px clamp(14px,3vw,48px) 40px;background:#15130f;color:#f4ecd8;font:16px/1.35 Alegreya,Georgia,serif}
+h1{font-size:44px;line-height:1;margin:0 0 6px}h2{font-size:26px;margin:38px 0 12px;border-top:2px solid #b89b5e;padding-top:10px}h2 small{font-size:16px;font-weight:400;color:#c9bd9f}
+p{margin:0;max-width:60em}.r{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:22px 14px}
+figure{margin:0;position:relative}img{display:block;width:100%;aspect-ratio:5/7;object-fit:cover;border:2px solid #b89b5e;border-radius:4px;box-sizing:border-box}
+figcaption{margin-top:6px;font-size:15px}figcaption b{display:block;font-size:19px;line-height:1.15}
+.n b{position:absolute;left:0;top:0;min-width:1em;padding:1px 7px 4px;background:#b89b5e;color:#15130f;font:800 34px/1 Alegreya,Georgia,serif;text-align:center}
+footer{margin-top:44px;font-size:14px;color:#a99d82}a{color:inherit}#zv{margin-top:44px;font-size:14px;color:#a99d82}#zv+footer{margin-top:10px}
+</style>
+<h1>Pod tlakem: seznam karet</h1><p id="u"></p><p><a href="pod-tlakem-karty.pdf?v=20261229" rel="nofollow">Stáhnout jako PDF</a> (5&nbsp;stran A4, 6&nbsp;MB)</p><main></main>
+<p id="zv">Zvuky hrdinů jsou sestříhané nahrávky z&nbsp;Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Bear_growl.ogg">medvěd</a> (Shizhao), <a href="https://commons.wikimedia.org/wiki/File:Pig_grunt_-_Erdie.ogg">prase</a> (erdie) a&nbsp;<a href="https://commons.wikimedia.org/wiki/File:Whip-sound.ogg">bič</a> (Mike Koenig) pod licencí <a href="https://creativecommons.org/licenses/by/3.0/deed.cs">CC&nbsp;BY&nbsp;3.0</a>, upraveno; <a href="https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Common_Raven_-_001.mp3">havran</a> (NPS/David Restivo) a&nbsp;<a href="https://commons.wikimedia.org/wiki/File:Heartbeat_mitral_valve_150_bpm.ogg">srdce</a> (ezwa) jsou volná díla.</p>
+<footer>© 2026 mucker.cz — všechna práva vyhrazena · postaveno s <a href="https://mucker.cz/love.html">♥</a></footer>
+<script>
+/*DATA*/
+// Nové karty mají místo jména „Mech 1“ a tak dál, v seznamu z nich zbyde jen obrázek a číslo.
+const nova=k=>/^Mech \d+$/.test(M[k]?.[0]||''),nbsp=s=>s.replace(/(^|\s)([vkszouaiVKSZOUAI])\s/g,'$1$2\u00a0').replace(/ (?=[+\d])/g,'\u00a0'),bodu=n=>n+(n>1?'\u00a0body':'\u00a0bod');
+const mech=k=>`${bodu(M[k][1])}, trup\u00a0${M[k][2]}, pancíř\u00a0${M[k][3]}, nosnost\u00a0${M[k][4]}. ${M[k][5]}.`;
+const vec=k=>[E[k][1]&&`váha\u00a0${E[k][1]}, životy\u00a0${E[k][2]}${E[k][3]?`, poškození\u00a0${E[k][3]}, pára\u00a0${E[k][4]}`:''}.`,E[k][5]&&E[k][5]+'.'].filter(Boolean).join(' ');
+const cislo=(a,b)=>a.slice(1)-b.slice(1),V=[
+ ['Mechové','',Object.keys(M).filter(k=>!nova(k)),mech],
+ ['Noví mechové','jen obrázky a čísla, jména doplní Bradek',Object.keys(M).filter(nova)],
+ ['Hrdinové','do balíčku se vybírá 5',Object.keys(E).filter(k=>k[0]=='H').sort(cislo),vec],
+ ['Zbraně','',Object.keys(E).filter(k=>E[k][3]).sort(cislo),vec],
+ ['Díly a uhlí','',Object.keys(E).filter(k=>k[0]!='H'&&!E[k][3]).sort(cislo),vec]];
+document.getElementById('u').textContent=nbsp(`Celkem ${V.reduce((s,v)=>s+v[2].length,0)} karet. Kapitánka je odložená.`);
+document.querySelector('main').innerHTML=V.map(([n,p,k,f])=>`<h2>${n} (${k.length})${p?` <small>${nbsp(p)}</small>`:''}</h2><div class="r">`+k.map(k=>{const c=M[k]||E[k];return f?`<figure><img src="${A[k]}" alt="${c[0]}"><figcaption><b>${c[0]}</b>${nbsp(f(k))}</figcaption></figure>`:`<figure class="n"><img src="${A[k]}" alt="Nový mech ${c[0].slice(5)}"><b>${c[0].slice(5)}</b></figure>`}).join('')+'</div>').join('');
+</script></html>
