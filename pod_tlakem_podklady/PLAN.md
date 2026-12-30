@@ -44,9 +44,10 @@ Hra proti počítači, popisky na kartách v ruce i v hangáru, bublina s celým
 - Riziko: slabého mecha se může vyplatit obětovat schválně. Sledovat při hraní; pojistka by byla dát vzdor až od ztráty 2 bodů.
 - Partie proti počítači se neukládají na server a obnovení stránky je ukončí. Výhra dá booster stejně jako proti člověku.
 
+- Návrat k verzi před profilem: značka `web-hlavni-2026-12-30`, stejný postup, nahrát `api.php`, `data/bot.js` a nakonec `index.html`. Složku `profily/` na serveru nechat.
 - Návrat k verzi z 29. 12.: značka `web-hlavni-2026-12-29`. `git switch --detach web-hlavni-2026-12-29`, `python build.py`, na `/www/games/pod-tlakem/` nahrát `karty.html` a nakonec `index.html`. Značka `web-test-2026-12-29` je tatáž hra s popiskem zkušební verze.
 
-## Profil a balíčky (30. 12. 2026, větev `profil`)
+## Profil a balíčky (30. 12. 2026, je na webu)
 - Profil je v prohlížeči (`podtlakem:profil`). Na server jde, až když si hráč vytvoří přenosový kód. Soubor se jmenuje podle otisku kódu, kód sám na serveru není. Limity: 512 kB na profil, 5000 profilů, 60 nových za hodinu.
 - Změny se ukládají jako fronta operací s vlastním číslem, takže výpadek sítě nic neztratí a partie se nezapočítá dvakrát. Souběh dvou počítačů hlídá revize (409 a nové sloučení).
 - Zkušenosti: 50 za dohranou partii, +50 za výhru, +25 za remízu. Učeň × 0,5, Mechanik × 1, Velitel × 1,5, člověk × 2. První level stojí 200, každý další o 50 víc. Partie dvou lidí u jednoho PC se nepočítají.
@@ -80,4 +81,4 @@ Hra proti počítači, popisky na kartách v ruce i v hangáru, bublina s celým
 2026-12-29 · Claude Code · zkušební verze: vykládání bez limitu karet (jen pára a nosnost), Čtyřdělo zvyšuje soupeři riziko výbuchu, hudební podkres `hudba.py`, ruka nepřekrývá stůl, Kosec a Zvon dělají, co mají napsané; návrhy k vyváženosti výše · 1 milion útoků proti textům karet bez neshody, 380 terčů klikáním, 480 rozložení bez překryvu, celá partie po síti · NESCHVÁLENO, necommitnuto, záloha v C:\tools\pod-tlakem
 2026-12-29 · Claude Code · zkušební verze: vyváženost 1 až 3 (na novou zbraň nejde mířit, nová čísla pěti zbraní, náskok druhého hráče), mech Mechintoš, sundání karty za 1 páru, odhoz se nemíchá zpátky do balíčku, rez po dojití karet, Rotační kulomet 7, pět hrdinů se skutečnými nahrávkami, seznam karet v PDF, nápověda nenabízí líznutí bez páry · 7,1 milionu porovnání s texty karet bez neshody, klikací testy, celá partie po síti, 1945 partií naprázdno, přes 300 000 simulovaných · Zed zkušební verzi povýšil na hlavní: nasazeno na mucker.cz/games/pod-tlakem/ a na GitHubu
 2026-12-30 · Claude Code · zkušební verze ve větvi `zkusebni`: hra proti počítači (3 obtížnosti), čitelné karty, hodnoty v hangáru, Poslední vzdor; měření v PLAN.md, partie proti počítači a partie po síti ve dvou prohlížečích klikáním · Zed ji téhož dne povýšil na hlavní: mucker.cz/games/pod-tlakem/ s popiskem „Mírně upraveno – testovací verze“, sloučeno do main
-2026-12-30 · Claude Code · profil, statistiky, level, stavba balíčku, přenosový kód (`data/profil.js`, `online/profil.php`) · skriptem dohrané partie proti Učňovi a po síti, přenos kódu mezi dvěma prohlížeči i s výpadkem sítě, bez chyb; ve větvi `profil`, NENASAZENO
+2026-12-30 · Claude Code · profil, statistiky, level, stavba balíčku, přenosový kód (`data/profil.js`, `online/profil.php`) · skriptem dohrané partie proti Učňovi a po síti, přenos kódu mezi dvěma prohlížeči i s výpadkem sítě, bez chyb; nasazeno na hlavní adresu
