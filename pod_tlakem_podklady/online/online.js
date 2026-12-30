@@ -131,6 +131,7 @@ function ukaz(co, text) {
   if (co == 'cekam') lobby.querySelector('#odkaz').value = location.origin + location.pathname + '?m=' + kod;
 }
 
+Profil.prouzek(); Profil.sync();
 lobby.querySelector('#zaloz').onclick = async e => {
   e.target.disabled = true;
   const r = await volej({ akce: 'zaloz' });

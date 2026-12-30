@@ -104,6 +104,8 @@ function zaznam(string $jmeno, ?array $pred, array $s): void {
         $stare = $pred['log'] ?? [];
         for ($n = 0; $n < count($l); $n++) if (array_slice($l, $n) === array_slice($stare, 0, count($l) - $n)) break;
         $x = ['c' => time(), 'k' => (int)($s['turn'] ?? 0), 't' => $s['t'], 'f' => $s['phase'], 'l' => array_slice($l, 0, $n), 'm' => [], 'b' => [], 'hg' => []];
+        // Složení balíčku jde do záznamu jednou, kvůli vyváženosti dílů.
+        if ($s['phase'] === 'first') foreach ([0, 1] as $i) $x['bl'][] = array_slice(array_values(array_filter(is_array($s['P'][$i]['b'] ?? null) ? $s['P'][$i]['b'] : [], 'is_string')), 0, 10);
         foreach ([0, 1] as $i) {
             $p = $s['P'][$i];
             $x['m'][] = mechZaznam($p['m'] ?? null);

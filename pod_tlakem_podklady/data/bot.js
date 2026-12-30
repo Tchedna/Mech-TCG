@@ -7,13 +7,13 @@ const R=Math.random,nah=a=>a[R()*a.length|0];
 let plan=[],cas,beh=0;
 
 /** Provede jednu akci. Karty se hledají podle jména, protože pořadí v ruce se během tahu mění. */
-function proved([co,a,b]){const p=P[t],i=()=>p.hand.indexOf(a);
+function proved([co,a,b,c]){const p=P[t],i=()=>p.hand.indexOf(a);
 if(co=='karta'){if(can(a)&&i()>=0)play(i())}
 else if(co=='spal'){if(i()>=0)burn(i())}
 else if(co=='lizni')whistle();
 else if(co=='nasad')deploy(a);
 else if(co=='havran')vezmi(a);
-else if(co=='hangar'){p.hg=a;p.h=b;confirmPick()}
+else if(co=='hangar'){p.hg=a;p.h=b;p.b=c;confirmPick()}
 else if(co=='strel'){const kolo=turn;tg=b;shoot(a);if(turn==kolo&&phase=='play')end(false)}
 else if(co=='tlak')natlakuj();
 else end(false)}
@@ -49,8 +49,8 @@ function hangar(){let h;do h=mix(Object.keys(M)).slice(0,3);while(h.reduce((s,k)
 const uloz=()=>[P,t,turn,phase,tg,log,ev,sel],vrat=s=>{[P,t,turn,phase,tg,log,ev,sel]=s};
 /** Spustí f na kopii hry a skutečnou hru vrátí beze změny. */
 function nanecisto(f,vzor){const s=uloz(),q=[ticho,zaBota];ticho=zaBota=true;try{P=JSON.parse(vzor||JSON.stringify(P));log=[];ev=null;sel=null;return f()}finally{vrat(s);[ticho,zaBota]=q}}
-/** Co počítač nemůže vědět, zamíchá: ruku a balíček soupeře a pořadí svého balíčku. */
-function zamichej(ja){const p=P[1-ja],n=p.hand.length,k=mix([...p.hand,...p.d]);p.hand=k.slice(0,n);p.d=k.slice(n);mix(P[ja].d)}
+/** Co počítač nemůže vědět, zamíchá: ruku a balíček soupeře a pořadí svého balíčku. Soupeřův balíček nezná, místo skrytých dílů si představuje náhodné. */
+function zamichej(ja){const p=P[1-ja],n=p.hand.length,k=mix([...p.hand,...p.d]).map(c=>c[0]=='Z'?nah(DILY):c);p.hand=k.slice(0,n);p.d=k.slice(n);mix(P[ja].d)}
 /** Dohraje partii odhadem. 1 = výhra hráče ja. */
 function dohraj(ja){for(let n=0;n<160&&phase!='over';n++){if(phase=='deploy'||phase=='first')deploy(nah(P[t].hg));else tah(.08)}
 if(phase!='over')return .5;const w=vitez();return w==2?.5:+(w==ja)}
@@ -66,7 +66,7 @@ zive.sort((a,b)=>b.s/b.n-a.s/a.n);if(zive.length>4)zive=zive.slice(0,Math.ceil(z
 return zive[0].a}
 /** Naplánuje tah odhadem; po líznutí plán končí, protože novou kartu ještě nezná. */
 function odhad(sum){if(phase=='deploy'||phase=='first')return[['nasad',nah(P[t].hg)]];const a=nanecisto(()=>tah(sum)),x=a.findIndex(q=>q[0]=='lizni'||q[0]=='havran');return x<0?a:a.slice(0,x+1)}
-function naplanujHned(u,ms=u.ms){if(phase=='pick')return[['hangar',hangar(),heroji()]];if(!ms)return odhad(u.sum);const g=hledej(ms);for(let r;;)if((r=g.next()).done)return r.value}
+function naplanujHned(u,ms=u.ms){if(phase=='pick')return[['hangar',hangar(),heroji(),[...nah(Object.values(SADY)).d]]];if(!ms)return odhad(u.sum);const g=hledej(ms);for(let r;;)if((r=g.next()).done)return r.value}
 
 // --- ve stránce
 const naTahu=()=>bot&&!ticho&&!busy&&me!=null&&t!=me&&phase!='over'&&hraje();

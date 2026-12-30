@@ -72,7 +72,7 @@ Bez, Cosmos, Reverse, Tinsel, Ice (= led), Lepty (= Zlaté lepty), Holo (snímky
 - Bez boosteru nemá žádná karta fólii ani holo. Přepínač fólií při zvětšení a tlačítko Holo karty jsou jen v hra.html, po síti ne.
 - Reverse, Tinsel a Reliéf jsou do hry převzaté z prehled_foilu.html beze změny shaderu. Tinsel autor ještě nehodnotil.
 - Tajná karta je na webu vždy holo Veterán, nebo uhlí. Další se přidá do seznamu HOLO v data/booster.js (potřebuje data/holo_<karta>.js a náhled v holo_nahledy.js).
-- Balíčky hráče 1 a 2 se liší v 5 kartách. Fólie na kartu, kterou balíček nemá, čeká ve sbírce.
+- Díly do balíčku si vybírá hráč (30. 12.). Fólie na kartu, kterou balíček nemá, čeká ve sbírce.
 - Online je propojené: soupeř vidí útoky, poškození i fólie. Soupeřova ruka je zakrytá, ale v datech pořád je.
 - Během animace nejde klikat na stůl. Dřív šlo tlačítkem Ukončit tah přeskočit soupeře.
 

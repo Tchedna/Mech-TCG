@@ -6,11 +6,11 @@ def pis(f,s): open(f,'w',encoding='utf-8',newline='\n').write(s)
 def jednou(s,a,b):
     assert s.count(a)==1,(s.count(a),a); return s.replace(a,b)
 z=cti('zdroj.html'); KONEC='</script></html>'
-skripty='</script>\n<script src="data/efekty.js"></script>\n<script src="data/balicek_data.js"></script>\n<script src="data/balicek.js"></script>\n<script src="data/bot.js"></script>\n'
+skripty='</script>\n<script src="data/efekty.js"></script>\n<script src="data/balicek_data.js"></script>\n<script src="data/balicek.js"></script>\n<script src="data/profil.js"></script>\n<script src="data/bot.js"></script>\n'
 
 # hra.html: obrázky, videa a zvuky uvnitř, data/ se načítá za běhu
 s=re.sub(r'@@([\w.-]+)@@',lambda m:base64.b64encode(open('assets/'+m[1],'rb').read()).decode(),z)
-pis('hra.html',jednou(s,KONEC,skripty+'<script>hraje=()=>true;Bot.vyber();render()</script></html>'))
+pis('hra.html',jednou(s,KONEC,skripty+'<script>hraje=()=>true;Bot.vyber();Profil.tlacitko();render()</script></html>'))
 
 # web/: všechno jsou samostatné soubory s ?v= podle obsahu, protože CDN drží soubory 30 dní
 shutil.rmtree('web',ignore_errors=True); os.makedirs('web/assets'); os.makedirs('web/data')
@@ -36,7 +36,7 @@ pis('web/index.html',w)
 # Seznam všech karet z týchž dat, ať sedí s hrou. Nové karty jsou jen očíslované.
 radek=lambda n: re.search(rf'^const {n}=\{{.*?\}};$',w,re.M|re.S)[0]
 pis('web/karty.html',cti('online/karty.html').replace('/*DATA*/','\n'.join(radek(n) for n in 'AME')))
-os.makedirs('web/zaznamy')
-for f in ('api.php','hry.php','.htaccess','og.jpg','zaznamy/.htaccess'): shutil.copyfile('online/'+f,'web/'+f)
+os.makedirs('web/zaznamy'); os.makedirs('web/profily')
+for f in ('api.php','hry.php','.htaccess','og.jpg','zaznamy/.htaccess','profil.php','profily/.htaccess'): shutil.copyfile('online/'+f,'web/'+f)
 pis('web/hry.php',jednou(cti('web/hry.php'),"'__JMENA__' => ''",', '.join(f"'{k}' => '{n}'" for k,n in re.findall(r"\b([MHZU]\d+):\['([^']+)'",z))))
 print('web/',sum(len(f) for _,_,f in os.walk('web')),'souborů')
