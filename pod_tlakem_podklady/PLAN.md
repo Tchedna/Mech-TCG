@@ -2,6 +2,8 @@
 
 Karetní souboj parních mechů 1v1. Web: https://mucker.cz/games/pod-tlakem/ (neveřejně: noindex, není v přehledu her).
 
+**Drží se jen jedna verze (Zed 30. 12. 2026):** hlavní adresa a větev `main`. Adresa `pod-tlakem-test` na ni přesměrovává (`.htaccess` na serveru, není v repu). Před větší změnou označit stav webu značkou v gitu.
+
 ## Kde co je
 - `zdroj.html` je jediný zdroj hry a pravidel (čísla karet v objektech M a E), `assets/` jeho podklady. `me` = null u jednoho PC, 0/1 po síti.
 - `data/`: `booster.js` (obsah boosteru), `balicek.js` (otevírání), `holo_*.js` (snímky, načítají se až při použití). Stav výtvarných věcí je v `PREDANI.md`.
@@ -31,7 +33,7 @@ Po zákazu míchání odhozu (29. 12., měřeno až po bodech 1 až 3): hráč 2
 4. NEUDĚLÁNO. Mechové: trojbodoví (Koloss, Mech 4, Mech 6) jsou nejsilnější, Kosec, Poskok a Mech 10 nejslabší; samotná změna trupu to srovná jen částečně. Úprava `mechy1`.
 5. Zamítnuto měřením: dva výstřely za tah, na druhý skoro nikdy není pára.
 
-## Zkušební verze ve větvi `zkusebni` (30. 12. 2026)
+## Testovací verze (30. 12. 2026, je hlavní)
 Hra proti počítači, popisky na kartách v ruce i v hangáru, bublina s celým textem po najetí myší, náhodní mechové a Poslední vzdor.
 - Síla počítače (posazení losované): Mechanik porazí Učně v 84 % partií, Velitel Mechanika v 79 z 80. Velitel přemýšlí 0,45 s na tah, čísla výš jsou s 0,06 s.
 - Poslední vzdor, jak často vyhraje ten, kdo první zničí mecha: bez něj 68 %, se vzdorem 53 % (dva Mechanici, přes 16 000 partií na variantu). Dva Velitelé: bez něj 70 %, se vzdorem 60 % (kolem 200 partií, ±7 %).
@@ -40,7 +42,7 @@ Hra proti počítači, popisky na kartách v ruce i v hangáru, bublina s celým
 - Riziko: slabého mecha se může vyplatit obětovat schválně. Sledovat při hraní; pojistka by byla dát vzdor až od ztráty 2 bodů.
 - Partie proti počítači se neukládají na server a obnovení stránky je ukončí. Výhra dá booster stejně jako proti člověku.
 
-- Návrat k předchozí testovací verzi: značka `web-test-2026-12-29` je přesný stav webu před nahráním. `git switch --detach web-test-2026-12-29`, `python build.py`, na `/www/games/pod-tlakem-test/` nahrát `karty.html` a nakonec `index.html`.
+- Návrat k verzi z 29. 12.: značka `web-hlavni-2026-12-29`. `git switch --detach web-hlavni-2026-12-29`, `python build.py`, na `/www/games/pod-tlakem/` nahrát `karty.html` a nakonec `index.html`. Značka `web-test-2026-12-29` je tatáž hra s popiskem zkušební verze.
 
 ## Co chybí
 - Z M4 (Poskok) odstraněné logo „Lumina“, nečitelný podpis a zbytek rámečku nahoře, ze Z11 (Hrudní plát) napodobený podpis (2026-12-29). U M4 zůstává starší rozmazané místo u paty stromu. Ověřit, že Lumina dovoluje použití bez loga, pak zrušit noindex v `build.py`.
@@ -64,4 +66,4 @@ Hra proti počítači, popisky na kartách v ruce i v hangáru, bublina s celým
 2026-12-29 · Claude Code · hlavní hra: nově namontovaná zbraň střílí až v dalším tahu, Mechanička opravuje trup mecha o 2 místo dílu · testy klikáním a celá partie po síti, nasazeno na mucker.cz · hotovo
 2026-12-29 · Claude Code · zkušební verze: vykládání bez limitu karet (jen pára a nosnost), Čtyřdělo zvyšuje soupeři riziko výbuchu, hudební podkres `hudba.py`, ruka nepřekrývá stůl, Kosec a Zvon dělají, co mají napsané; návrhy k vyváženosti výše · 1 milion útoků proti textům karet bez neshody, 380 terčů klikáním, 480 rozložení bez překryvu, celá partie po síti · NESCHVÁLENO, necommitnuto, záloha v C:\tools\pod-tlakem
 2026-12-29 · Claude Code · zkušební verze: vyváženost 1 až 3 (na novou zbraň nejde mířit, nová čísla pěti zbraní, náskok druhého hráče), mech Mechintoš, sundání karty za 1 páru, odhoz se nemíchá zpátky do balíčku, rez po dojití karet, Rotační kulomet 7, pět hrdinů se skutečnými nahrávkami, seznam karet v PDF, nápověda nenabízí líznutí bez páry · 7,1 milionu porovnání s texty karet bez neshody, klikací testy, celá partie po síti, 1945 partií naprázdno, přes 300 000 simulovaných · Zed zkušební verzi povýšil na hlavní: nasazeno na mucker.cz/games/pod-tlakem/ a na GitHubu
-2026-12-30 · Claude Code · zkušební verze ve větvi `zkusebni`: hra proti počítači (3 obtížnosti), čitelné karty, hodnoty v hangáru, Poslední vzdor; měření v PLAN.md, partie proti počítači a partie po síti ve dvou prohlížečích klikáním · nahráno na mucker.cz/games/pod-tlakem-test/ s popiskem „Mírně upraveno – testovací verze“, hlavní adresa beze změny
+2026-12-30 · Claude Code · zkušební verze ve větvi `zkusebni`: hra proti počítači (3 obtížnosti), čitelné karty, hodnoty v hangáru, Poslední vzdor; měření v PLAN.md, partie proti počítači a partie po síti ve dvou prohlížečích klikáním · Zed ji téhož dne povýšil na hlavní: mucker.cz/games/pod-tlakem/ s popiskem „Mírně upraveno – testovací verze“, sloučeno do main
