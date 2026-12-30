@@ -21,7 +21,7 @@ assert '@@' not in w
 holo=re.search(r'const HOLO=\[(.*?)\]',cti('data/booster.js'))[1].replace("'",'').split(',')
 w=jednou(w,'`data/holo_${k}.js`','({'+','.join(f"{k}:'{soubor(f'data/holo_{k}.js')}'" for k in holo)+'})[k]')
 i=w.index('<title>');j=w.index('<link href="https://fonts')
-w=w[:i]+'''<title>Pod tlakem</title>
+w=w[:i]+'''<title>Pod tlakem (testovací verze)</title>
 <meta name="description" content="Karetní souboj parních mechů pro dva hráče přes internet. Stačí poslat odkaz.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Pod tlakem: souboj parních mechů"><meta property="og:description" content="Přijmi výzvu. Hraje se v prohlížeči na počítači.">

@@ -26,6 +26,6 @@ const cislo=(a,b)=>a.slice(1)-b.slice(1),V=[
  ['Hrdinové','do balíčku se vybírá 5',Object.keys(E).filter(k=>k[0]=='H').sort(cislo),vec],
  ['Zbraně','',Object.keys(E).filter(k=>E[k][3]).sort(cislo),vec],
  ['Díly a uhlí','',Object.keys(E).filter(k=>k[0]!='H'&&!E[k][3]).sort(cislo),vec]];
-document.getElementById('u').textContent=nbsp(`Celkem ${V.reduce((s,v)=>s+v[2].length,0)} karet. Kapitánka je odložená.`);
+document.getElementById('u').textContent=nbsp(`Celkem ${V.reduce((s,v)=>s+v[2].length,0)} karet v testovací verzi. Kapitánka je odložená.`);
 document.querySelector('main').innerHTML=V.map(([n,p,k,f])=>`<h2>${n} (${k.length})${p?` <small>${nbsp(p)}</small>`:''}</h2><div class="r">`+k.map(k=>{const c=M[k]||E[k];return f?`<figure><img src="${A[k]}" alt="${c[0]}"><figcaption><b>${c[0]}</b>${nbsp(f(k))}</figcaption></figure>`:`<figure class="n"><img src="${A[k]}" alt="Nový mech ${c[0].slice(5)}"><b>${c[0].slice(5)}</b></figure>`}).join('')+'</div>').join('');
 </script></html>
