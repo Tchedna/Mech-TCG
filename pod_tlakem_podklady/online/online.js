@@ -159,6 +159,13 @@ const vzdor = lobby.querySelector('#vzdor'); vzdor.checked = chceVzdor();
 vzdor.onchange = () => { try { localStorage.setItem('podtlakem:vzdor', vzdor.checked ? 1 : 0) } catch (e) {} P[0].vz = vzdor.checked ? 1 : 0 };
 for (const b of lobby.querySelectorAll('[data-bot]')) b.onclick = () => { lobby.hidden = true; Bot.start(b.dataset.bot) };
 
+const rozehrana = Bot.partie(), pokr = lobby.querySelector('#pokracuj');
+if (rozehrana?.bot) {
+  pokr.hidden = false;
+  pokr.textContent = `Pokračovat v partii: ${Bot.UROVNE[rozehrana.bot].n}, stav ${rozehrana.s.P[0].pts} : ${rozehrana.s.P[1].pts}`;
+  pokr.onclick = () => { lobby.hidden = true; Bot.pokracuj() };
+}
+
 if (!kod) ukaz('uvod');
 else if (token = nactiToken()) poslouchej();
 else ukaz('pozvanka');

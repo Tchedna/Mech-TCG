@@ -68,10 +68,20 @@ return zive[0].a}
 function odhad(sum){if(phase=='deploy'||phase=='first')return[['nasad',nah(P[t].hg)]];const a=nanecisto(()=>tah(sum)),x=a.findIndex(q=>q[0]=='lizni'||q[0]=='havran');return x<0?a:a.slice(0,x+1)}
 function naplanujHned(u,ms=u.ms){if(phase=='pick')return[['hangar',hangar(),heroji(),[...nah(Object.values(SADY)).d]]];if(!ms)return odhad(u.sum);const g=hledej(ms);for(let r;;)if((r=g.next()).done)return r.value}
 
+// --- rozehraná partie: přežije obnovení stránky. Platí proti počítači a u hry dvou lidí na jednom PC, po síti drží stav server.
+// Při změně podoby stavu zvednout V, starší partie se pak nenabídne.
+const KLIC='podtlakem:partie',V=1;
+/** Volá se před každým překreslením, ještě před animací, aby obnovení stránky nešlo použít k opakování výstřelu. */
+function zapis(){if(phase=='pick'||!hraje()||!bot&&me!=null)return;try{localStorage.setItem(KLIC,JSON.stringify({v:V,bot,s:{P,t,turn,phase,log:log.slice(0,8),tg,first,opened,ev}}))}catch(e){}}
+function partie(){try{const d=JSON.parse(localStorage.getItem(KLIC));return d?.v===V&&(!d.bot||UROVNE[d.bot])&&d.s?.P?.length==2?d:null}catch(e){return null}}
+function pokracuj(){const d=partie();if(!d)return false;beh++;plan=[];clearTimeout(cas);bot=d.bot;me=bot?0:null;({P,t,turn,phase,log,tg,first,opened,ev=null}=d.s);
+sel=null;videno=ev?.n;const s=document.getElementById('souper');if(s)s.value=bot;render();return true}
+
 // --- ve stránce
 const naTahu=()=>bot&&!ticho&&!busy&&me!=null&&t!=me&&phase!='over'&&hraje();
 /** Volá se po každém překreslení stolu. */
-function krok(){clearTimeout(cas);const s=document.getElementById('souper');if(s)s.hidden=phase!='pick'&&phase!='over';// při hře by na širokém monitoru zakrýval karty
+function krok(){clearTimeout(cas);if(phase=='over'&&hraje()&&(bot||me==null))try{localStorage.removeItem(KLIC)}catch(e){}
+const s=document.getElementById('souper');if(s)s.hidden=phase!='pick'&&phase!='over';// při hře by na širokém monitoru zakrýval karty
 if(!naTahu())return;const b=beh;cas=setTimeout(()=>zahraj(b),phase=='pick'?300:plan.length?750:500)}
 async function zahraj(b){const u=UROVNE[bot],plati=()=>b==beh&&naTahu();if(!plati())return;
 if(!plan.length){if(phase=='pick'||!u.ms)plan=naplanujHned(u);
@@ -86,5 +96,5 @@ function konec(){beh++;plan=[];clearTimeout(cas);bot='';me=null}
 function vyber(){const s=document.createElement('select');s.setAttribute('aria-label','Soupeř');s.innerHTML='<option value="">Dva hráči u jednoho PC</option>'+Object.entries(UROVNE).map(([k,u])=>`<option value="${k}">Počítač: ${u.n}</option>`).join('');
 s.style.cssText='font:800 14px Alegreya,serif;padding:7px;background:#8a744a;color:#14110e;border:0;border-radius:6px';
 s.id='souper';s.onchange=()=>{s.blur();if(s.value)start(s.value);else{konec();init()}};$('#mu').append(s)}
-return{UROVNE,krok,start,konec,vyber,naplanujHned,proved,nanecisto,novy(){beh++;plan=[]}}
+return{UROVNE,zapis,partie,pokracuj,krok,start,konec,vyber,naplanujHned,proved,nanecisto,novy(){beh++;plan=[]}}
 })();

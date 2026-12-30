@@ -10,7 +10,7 @@ skripty='</script>\n<script src="data/efekty.js"></script>\n<script src="data/ba
 
 # hra.html: obrázky, videa a zvuky uvnitř, data/ se načítá za běhu
 s=re.sub(r'@@([\w.-]+)@@',lambda m:base64.b64encode(open('assets/'+m[1],'rb').read()).decode(),z)
-pis('hra.html',jednou(s,KONEC,skripty+'<script>hraje=()=>true;Bot.vyber();Profil.tlacitko();render()</script></html>'))
+pis('hra.html',jednou(s,KONEC,skripty+'<script>hraje=()=>true;Bot.vyber();Profil.tlacitko();Bot.pokracuj()||render()</script></html>'))
 
 # web/: všechno jsou samostatné soubory s ?v= podle obsahu, protože CDN drží soubory 30 dní
 shutil.rmtree('web',ignore_errors=True); os.makedirs('web/assets'); os.makedirs('web/data')

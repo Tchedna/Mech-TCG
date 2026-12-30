@@ -42,7 +42,7 @@ Hra proti počítači, popisky na kartách v ruce i v hangáru, bublina s celým
 - Začínající vyhrává 55 % bez vzdoru a 48 % se vzdorem (Mechanici). Partie se prodlouží z 35 na 40 tahů.
 - Zamítnuto měřením: vzdor pro oba hráče (69 %, žádná změna) a vzdor jednou za partii (63 %, u Velitelů 67 %).
 - Riziko: slabého mecha se může vyplatit obětovat schválně. Sledovat při hraní; pojistka by byla dát vzdor až od ztráty 2 bodů.
-- Partie proti počítači se neukládají na server a obnovení stránky je ukončí. Výhra dá booster stejně jako proti člověku.
+- Partie proti počítači se neukládají na server, drží je prohlížeč (`podtlakem:partie`, `zapis()` a `pokracuj()` v `data/bot.js`) a po obnovení stránky jdou dohrát z úvodu. Ukládá se před animací, takže obnovením nejde opakovat výstřel. Totéž platí pro hru dvou lidí u jednoho PC. Výhra dá booster stejně jako proti člověku.
 
 - Návrat k verzi před profilem: značka `web-hlavni-2026-12-30`, stejný postup, nahrát `api.php`, `data/bot.js` a nakonec `index.html`. Složku `profily/` na serveru nechat.
 - Návrat k verzi z 29. 12.: značka `web-hlavni-2026-12-29`. `git switch --detach web-hlavni-2026-12-29`, `python build.py`, na `/www/games/pod-tlakem/` nahrát `karty.html` a nakonec `index.html`. Značka `web-test-2026-12-29` je tatáž hra s popiskem zkušební verze.
@@ -51,7 +51,7 @@ Hra proti počítači, popisky na kartách v ruce i v hangáru, bublina s celým
 - Profil je v prohlížeči (`podtlakem:profil`). Na server jde, až když si hráč vytvoří přenosový kód. Soubor se jmenuje podle otisku kódu, kód sám na serveru není. Limity: 512 kB na profil, 5000 profilů, 60 nových za hodinu.
 - Změny se ukládají jako fronta operací s vlastním číslem, takže výpadek sítě nic neztratí a partie se nezapočítá dvakrát. Souběh dvou počítačů hlídá revize (409 a nové sloučení).
 - Zkušenosti: 50 za dohranou partii, +50 za výhru, +25 za remízu. Učeň × 0,5, Mechanik × 1, Velitel × 1,5, člověk × 2. První level stojí 200, každý další o 50 víc. Partie dvou lidí u jednoho PC se nepočítají.
-- Mech dostane hodnost a rám po 5, 15 a 40 bitvách, od první hodnosti i jméno, které vidí soupeř.
+- Mech dostane hodnost a rám po 5, 15 a 40 bitvách, od první hodnosti i jméno, které vidí soupeř. S hodností přibývají šrámy a záplaty na obrázku (`sramy()` v `zdroj.html`), jen vzhled.
 - Balíčky, rozumný hráč (Mechanik), se vzdorem: Kladivo proti Kulometům 50 % (20 704 partií). Původní pevné balíčky měly 58 %, proto mají Kulomety druhý Rotační kulomet místo Kotoučové pily.
 - Nejvýš 7 zbraní: bez omezení porazil nejsilnější nalezený balíček Kladivo v 69 % partií. S omezením vyhraje nejsilnější nalezený (`Z10 Z11 Z13 Z2 Z2 Z3 Z5 Z6 Z6 Z7`) 57 až 58 % proti oběma hotovým. Hledal to jednoduchý hráč, silnější složení může existovat.
 - Složení balíčků se ukládá do záznamu partie (`bl` v první fázi), aby šlo ladit podle skutečných her.
@@ -82,3 +82,4 @@ Hra proti počítači, popisky na kartách v ruce i v hangáru, bublina s celým
 2026-12-29 · Claude Code · zkušební verze: vyváženost 1 až 3 (na novou zbraň nejde mířit, nová čísla pěti zbraní, náskok druhého hráče), mech Mechintoš, sundání karty za 1 páru, odhoz se nemíchá zpátky do balíčku, rez po dojití karet, Rotační kulomet 7, pět hrdinů se skutečnými nahrávkami, seznam karet v PDF, nápověda nenabízí líznutí bez páry · 7,1 milionu porovnání s texty karet bez neshody, klikací testy, celá partie po síti, 1945 partií naprázdno, přes 300 000 simulovaných · Zed zkušební verzi povýšil na hlavní: nasazeno na mucker.cz/games/pod-tlakem/ a na GitHubu
 2026-12-30 · Claude Code · zkušební verze ve větvi `zkusebni`: hra proti počítači (3 obtížnosti), čitelné karty, hodnoty v hangáru, Poslední vzdor; měření v PLAN.md, partie proti počítači a partie po síti ve dvou prohlížečích klikáním · Zed ji téhož dne povýšil na hlavní: mucker.cz/games/pod-tlakem/ s popiskem „Mírně upraveno – testovací verze“, sloučeno do main
 2026-12-30 · Claude Code · profil, statistiky, level, stavba balíčku, přenosový kód (`data/profil.js`, `online/profil.php`) · skriptem dohrané partie proti Učňovi a po síti, přenos kódu mezi dvěma prohlížeči i s výpadkem sítě, bez chyb; nasazeno na hlavní adresu
+2026-12-30 · Claude Code · rozehraná partie přežije obnovení stránky, šrámy na meších podle hodnosti · skriptem ověřeno obnovení uprostřed partie i závěrečného výbuchu, výsledek se započítá jednou; ve větvi `obnova`, NENASAZENO
