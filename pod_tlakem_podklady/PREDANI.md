@@ -119,6 +119,12 @@ Zed ji 29. 12. povýšil na hlavní: běží na https://mucker.cz/games/pod-tlak
 - Simulace po přidání mechů (88 000 partií, dva styly hráče): noví mechové za 3 body 53 až 64 % výher, za 2 body 42 až 57 %, za 1 bod 45 až 49 %. Původní: Koloss 56 až 74 %, Stará bába 60 %, ostatní 44 až 51 %. Hrdinové 46 až 54 %.
 - Po každém nasazení dají oba hráči F5, jinak může mít každý jiná pravidla.
 
+## Zkušební verze 30. 12. (větev `zkusebni`, NESCHVÁLENO)
+- Zadal Zed 30. 12.: hra proti počítači, čitelné karty v ruce, hodnoty v hangáru, vypínatelný Poslední vzdor. Hlavní verze v `main` je beze změny.
+- Počítač je `data/bot.js`. Ve hře ho značí `bot` (obtížnost), `zaBota` (právě táhne) a `ticho` (zkouší tahy nanečisto, nic se nekreslí).
+- Vzdor: `maVzdor()` a `vzdorZ()` ve zdroj.html, volba se přenáší v `P[0].vz`. Že ho dostane jen prohrávající, vyšlo z měření (PLAN.md).
+- Popisky karet dělají `popM()` a `popE()`. „Montáž“ je pára za namontování, „výstřel“ pára za ránu; dřív se obojí jmenovalo pára. Karty v ruce se zvětší, když je pod stolem místo (`KW`).
+
 ## Opravené obrázky (29. 12.)
 - M4 (Poskok): pryč logo Lumina, čmáranice vedle něj a zbytek rámečku nahoře, i ve vrstvě pro fólii Lepty. Zůstává starší rozmazané místo u paty stromu.
 - Z11 (Hrudní plát): pryč napodobený podpis.

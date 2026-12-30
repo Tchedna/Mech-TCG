@@ -6,11 +6,11 @@ def pis(f,s): open(f,'w',encoding='utf-8',newline='\n').write(s)
 def jednou(s,a,b):
     assert s.count(a)==1,(s.count(a),a); return s.replace(a,b)
 z=cti('zdroj.html'); KONEC='</script></html>'
-skripty='</script>\n<script src="data/efekty.js"></script>\n<script src="data/balicek_data.js"></script>\n<script src="data/balicek.js"></script>\n'
+skripty='</script>\n<script src="data/efekty.js"></script>\n<script src="data/balicek_data.js"></script>\n<script src="data/balicek.js"></script>\n<script src="data/bot.js"></script>\n'
 
 # hra.html: obrázky, videa a zvuky uvnitř, data/ se načítá za běhu
 s=re.sub(r'@@([\w.-]+)@@',lambda m:base64.b64encode(open('assets/'+m[1],'rb').read()).decode(),z)
-pis('hra.html',jednou(s,KONEC,skripty+'<script>hraje=()=>true;render()</script></html>'))
+pis('hra.html',jednou(s,KONEC,skripty+'<script>hraje=()=>true;Bot.vyber();render()</script></html>'))
 
 # web/: všechno jsou samostatné soubory s ?v= podle obsahu, protože CDN drží soubory 30 dní
 shutil.rmtree('web',ignore_errors=True); os.makedirs('web/assets'); os.makedirs('web/data')

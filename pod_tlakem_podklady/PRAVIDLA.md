@@ -8,4 +8,6 @@
 - Cíl trup (pancíř 1× za výstřel) nebo díl (bez pancíře). Díl na polovině životů −1 poškození.
 - Bonus páry: 4–6 +1, 7–8 +2, 9+ +3. Riziko výbuchu 9: 25 %, 10: 50 %, nad 10 jistě (i na konci tahu). Kdo má proti sobě namontované Čtyřdělo, má při 9 a 10 párách riziko o 25 % vyšší. Výbuch −4 trup (Stará bába 2), pára 3.
 - Hrdina váží 1. Čísla karet a schopnosti jsou v `zdroj.html` (objekty M a E).
+- Poslední vzdor (zkušební, jde vypnout; po síti rozhoduje zakladatel hry): kdo při nasazení dalšího mecha prohrává na body, tomu mech nastoupí s nejsilnější zbraní z jeho odhozu, na kterou stačí nosnost. Montáž nic nestojí a zbraň může vystřelit hned. Při stejném počtu bodů nic.
+- Proti počítači platí stejná pravidla. Počítač nevidí hráči do ruky ani pořadí balíčků.
 - Booster: před první hrou každý, po hře vítěz (po remíze nikdo). 6 karet: Základní, Rare, Epic, Legendary, Mytická, Tajná. Fólie mění jen vzhled.

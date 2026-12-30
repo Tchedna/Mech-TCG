@@ -1,10 +1,11 @@
 <style>
-#lo{position:fixed;inset:0;z-index:20;display:flex;gap:6vh;align-items:center;background:#0e0c0a;overflow:auto}#lo[hidden],#lo [hidden],#hl[hidden]{display:none}
-#lo .obr{flex:none;height:100vh;aspect-ratio:5/7;max-width:45vw;background:center/cover}
+#lo{position:fixed;inset:0;z-index:20;display:flex;gap:6vh;align-items:safe center;background:#0e0c0a;overflow:auto}#lo[hidden],#lo [hidden],#hl[hidden]{display:none}
+#lo .obr{flex:none;position:sticky;top:0;height:100vh;aspect-ratio:5/7;max-width:45vw;background:center/cover}
 #lo .txt{flex:1;max-width:34em;padding:4vh 4vh 4vh 0;font-size:max(17px,2.1vh);line-height:1.45}
 #lo h1{font-size:max(44px,9vh);line-height:1;margin:0 0 3vh}#lo p{margin:0 0 2vh}
 #lo button{width:auto;font-size:1.15em;padding:.55em 1.3em;border-radius:3px}
 #lo input{box-sizing:border-box;width:100%;font:inherit;padding:.5em;margin-bottom:1.5vh;background:#1d1914;color:#f4ecd8;border:2px solid #b89b5e;border-radius:3px}
+#lo label{display:block;cursor:pointer}#lo #vzdor{width:1.1em;height:1.1em;margin:0 .3em 0 0;vertical-align:-.15em}#lo .pc button{font-size:1em;padding:.4em .9em;margin:.2em .2em .2em 0}
 #lo ul{margin:4vh 0;padding:2.5vh 0 0 1.1em;border-top:2px solid #b89b5e66;color:#cfc4a8}#lo li{margin-bottom:.4em}
 #chyba{color:#ff9d7a}#lo .sig{font-size:14px;color:#a89c80;margin:0}#lo .sig a{color:inherit}
 #hl{position:fixed;left:50%;top:8px;translate:-50% 0;z-index:8;background:#9c2a18;padding:6px 14px;border-radius:3px;font-weight:800;pointer-events:none}
@@ -24,6 +25,8 @@
 <p>Souboj parních mechů pro dva. Každý hraje u&nbsp;svého počítače, soupeři stačí poslat odkaz.</p><p><a href="karty.html" style="color:#d9b36a">Seznam karet</a></p></div>
 <p id="chyba" data-kdy="chyba"></p>
 <p data-kdy="uvod chyba"><button id="zaloz">Založit hru</button></p>
+<p data-kdy="uvod" class="pc">Nebo hraj sám proti počítači: <button data-bot="ucen">Učeň</button> <button data-bot="mechanik">Mechanik</button> <button data-bot="velitel">Velitel</button></p>
+<p data-kdy="uvod"><label><input type="checkbox" id="vzdor"> Poslední vzdor: kdo prohrává na body, tomu další mech nastoupí s&nbsp;nejsilnější zbraní z&nbsp;odhozu a&nbsp;může s&nbsp;ní hned vystřelit.</label></p>
 <div data-kdy="cekam"><p>Pošli soupeři tenhle odkaz. Jakmile hru přijme, začne se hrát.</p>
 <input id="odkaz" readonly aria-label="Odkaz pro soupeře"><p><button id="kopiruj">Kopírovat odkaz</button></p></div>
 <div data-kdy="pozvanka"><p>Soupeř tě zve na souboj parních mechů. Hraje se v&nbsp;prohlížeči na počítači.</p><p><button id="prijmi">Přijmout výzvu</button></p></div>

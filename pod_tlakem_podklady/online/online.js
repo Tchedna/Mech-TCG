@@ -26,11 +26,11 @@ async function volej(data, limit = 15000) {
 }
 
 function hlas(text) { hlaska.textContent = text; hlaska.hidden = !text }
-function titulek() { ch.hidden = !lobby.hidden || me == null; document.title = (me != null && lobby.hidden && phase != 'over' && moje() ? '● Jsi na tahu – ' : '') + 'Pod tlakem' }
+function titulek() { ch.hidden = !lobby.hidden || me == null || !!bot; document.title = (me != null && lobby.hidden && phase != 'over' && moje() ? '● Jsi na tahu – ' : '') + 'Pod tlakem' }
 
 render = () => {
-  kresli(); titulek();
-  if (me == null) return;
+  kresli(); if (ticho) return; titulek();
+  if (me == null || bot) return;
   const o = otisk();
   if (o != posl) { posl = o; znovu = true; bezi ??= odesli().finally(() => { bezi = null }) }
 };
@@ -153,6 +153,10 @@ lobby.querySelector('#kopiruj').onclick = async e => {
   e.target.textContent = 'Zkopírováno';
   setTimeout(() => { e.target.textContent = 'Kopírovat odkaz' }, 2000);
 };
+
+const vzdor = lobby.querySelector('#vzdor'); vzdor.checked = chceVzdor();
+vzdor.onchange = () => { try { localStorage.setItem('podtlakem:vzdor', vzdor.checked ? 1 : 0) } catch (e) {} P[0].vz = vzdor.checked ? 1 : 0 };
+for (const b of lobby.querySelectorAll('[data-bot]')) b.onclick = () => { lobby.hidden = true; Bot.start(b.dataset.bot) };
 
 if (!kod) ukaz('uvod');
 else if (token = nactiToken()) poslouchej();
