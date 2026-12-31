@@ -65,7 +65,6 @@ Podklad je `Pod_Tlakem31_12_2026.zip`, popis v `PREDANI_nove_karty.md` a `NAHRAN
 - `build.py`: hola se berou podle seznamu `HOLO` v `data/booster.js`, ne podle obsahu `data/`, jinak by se na web dostala i nepoužitá.
 - Síla sbírky, Mechanik proti Mechanikovi se vzdorem: startovní sada porazí náhodný balíček ze všech karet jen v 13 % partií (180 partií, 95% interval zhruba 9 až 19 %). Startovní proti startovní 55 % pro hráče 1 (160 partií), plná proti plné 54 % (180 partií), v mezích náhody.
 - Profil má nový klíč `podtlakem2:profil`, takže hráči z webu začínají od nuly včetně levelu a statistik. Starý profil v prohlížeči zůstane ležet. Starý profil s přenosovým kódem jde načíst i se starou sbírkou.
-- V úvodu (`online/lobby.html`) neplatí dva texty: „Před první hrou si otevřeš booster“ (jsou tři) a „ne silnější karty“ (booster je teď dává).
 - Seznam karet `karty.html` se už nevytváří, na webu zůstal starý, nic na něj neodkazuje.
 
 ## Co chybí
