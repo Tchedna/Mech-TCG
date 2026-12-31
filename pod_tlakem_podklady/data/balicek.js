@@ -78,7 +78,7 @@ if(c.t==2){FL.animate([{opacity:.9},{opacity:0}],800);[523,659,784,1047,1319].fo
 else if(c.t==1){[659,880].forEach((f,i)=>tone(f,.5,'sine',.08,i*.08));hraj('potlesk')}else tone(330,.12);
 I.innerHTML=`${c.n} · ${jm(c.k)} · drž a táhni pro naklonění, klepni dál`;await wait(c.t?900:200);stav='lic'}
 function dalsi(){stav='cekej';snd.potlesk.pause();S.firstChild.animate([{},{transform:'translateX(130%) rotate(14deg)',opacity:0}],{duration:260,fill:'forwards'}).finished.then(()=>{if(++n<KARTY.length)zada();else souhrn()})}
-function souhrn(){stav='souhrn';holoUvolni();S.style.display='none';S.replaceChildren();SUM.style.display='flex';SUM.replaceChildren(...KARTY.map(c=>{const w=document.createElement('div');w.className='slot';w.append(karta(c));return w}));I.textContent='Karty máš ve sbírce, fólie nahradí stejné základní karty v balíčku. Každou můžeš naklonit.';AG.style.display='block'}
+function souhrn(){stav='souhrn';holoUvolni();S.style.display='none';S.replaceChildren();SUM.style.display='flex';SUM.replaceChildren(...KARTY.map(c=>{const w=document.createElement('div');w.className='slot';w.append(karta(c));return w}));I.textContent='Karty máš ve sbírce. Každou můžeš naklonit.';AG.style.display='block'}
 S.addEventListener('click',()=>{if(stav=='zada')otoc();else if(stav=='lic')dalsi()});
 AG.onclick=()=>{ticho();holoUvolni();stav='';R.style.display='none';SUM.replaceChildren();zavreno()};
 tah(e=>e.target.closest?.('#bal .face'),(c,x)=>c.dataset.f=='hol'&&holoKresli(c,x));

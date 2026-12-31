@@ -33,9 +33,6 @@ w=jednou(w,KONEC,skripty+cti('online/lobby.html').replace('__M1__',re.search(r'"
  +"(async()=>{for(const k in FX)try{FX[k]=URL.createObjectURL(await(await fetch(FX[k])).blob())}catch(e){}})();\n"+KONEC)
 w=re.sub(r'src="(data/\w+\.js)"',lambda m:f'src="{soubor(m[1])}"',w)
 pis('web/index.html',w)
-# Seznam všech karet z týchž dat, ať sedí s hrou. Nové karty jsou jen očíslované.
-radek=lambda n: re.search(rf'^const {n}=\{{.*?\}};$',w,re.M|re.S)[0]
-pis('web/karty.html',cti('online/karty.html').replace('/*DATA*/','\n'.join(radek(n) for n in 'AME')))
 os.makedirs('web/zaznamy'); os.makedirs('web/profily')
 for f in ('api.php','hry.php','.htaccess','og.jpg','zaznamy/.htaccess','profil.php','profily/.htaccess'): shutil.copyfile('online/'+f,'web/'+f)
 pis('web/hry.php',jednou(cti('web/hry.php'),"'__JMENA__' => ''",', '.join(f"'{k}' => '{n}'" for k,n in re.findall(r"\b([MHZU]\d+):\['([^']+)'",z))))

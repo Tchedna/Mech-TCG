@@ -34,7 +34,7 @@ const u=utok(sum);if(u)delej('strel',...u);else if(turn>1&&(m.st<=6||m.k=='M13'&
 return akce}
 function utok(sum){const m=P[t].m,en=P[1-t].m,moz=[];if(turn<2||!en)return null;
 const zbrane=m.parts.map((x,j)=>j).filter(j=>strili(m.parts[j]));if(jdeN())zbrane.push(-1);
-for(const j of zbrane){moz.push([j,'trup']);en.parts.forEach((y,v)=>kryta(y)||moz.push([j,v]))}
+for(const j of zbrane){moz.push([j,'trup']);en.parts.forEach((y,v)=>chran(m.parts[j],y)||moz.push([j,v]))}
 if(!moz.length)return null;if(R()<sum)return nah(moz);
 const r=riziko(m);let nej=null,max=-1e9;
 for(const[j,v]of moz){const d=dmgOf(j,v);let s;
@@ -42,8 +42,11 @@ if(v=='trup')s=d>=en.hp?100+10*M[en.k][1]:d*1.25;
 else{const y=en.parts[v],e=E[y.k];s=Math.min(d,y.hp)*(e[3]+e[4]/2+2+(y.k=='Z10'?3:0))/e[2]+(d>=y.hp?2:0)+pruraz(j,v)*1.25}
 s-=r*(m.hp<=(m.k=='M3'?2:4)?14:3);if(s>max){max=s;nej=[j,v]}}
 return max<(m.st<=4&&m.parts.length&&!m.parts.some(strili)?3:1.2)?null:nej}
-const heroji=()=>mix([...HRDINOVE]).slice(0,HRDINU);
-function hangar(){let h;do h=mix(Object.keys(M)).slice(0,3);while(h.reduce((s,k)=>s+M[k][1],0)!=6);return h}
+// Učeň hraje jen se základními kartami, vyšší obtížnosti se všemi.
+const smi=k=>bot!='ucen'||rarita(k)=='B';
+const heroji=()=>mix(HRDINOVE.filter(smi)).slice(0,HRDINU);
+function dily(){if(bot=='ucen')return[...SADY.zaklad.d];let d;do d=mix([...DILY,...DILY]).slice(0,DILU);while(!platneDily(d)||d.filter(k=>E[k][3]).length<5);return d}
+function hangar(){let h;do h=mix(Object.keys(M).filter(smi)).slice(0,3);while(h.reduce((s,k)=>s+M[k][1],0)!=6);return h}
 
 // --- zkoušení nanečisto
 const uloz=()=>[P,t,turn,phase,tg,log,ev,sel],vrat=s=>{[P,t,turn,phase,tg,log,ev,sel]=s};
@@ -66,11 +69,11 @@ zive.sort((a,b)=>b.s/b.n-a.s/a.n);if(zive.length>4)zive=zive.slice(0,Math.ceil(z
 return zive[0].a}
 /** Naplánuje tah odhadem; po líznutí plán končí, protože novou kartu ještě nezná. */
 function odhad(sum){if(phase=='deploy'||phase=='first')return[['nasad',nah(P[t].hg)]];const a=nanecisto(()=>tah(sum)),x=a.findIndex(q=>q[0]=='lizni'||q[0]=='havran');return x<0?a:a.slice(0,x+1)}
-function naplanujHned(u,ms=u.ms){if(phase=='pick')return[['hangar',hangar(),heroji(),[...nah(Object.values(SADY)).d]]];if(!ms)return odhad(u.sum);const g=hledej(ms);for(let r;;)if((r=g.next()).done)return r.value}
+function naplanujHned(u,ms=u.ms){if(phase=='pick')return[['hangar',hangar(),heroji(),dily()]];if(!ms)return odhad(u.sum);const g=hledej(ms);for(let r;;)if((r=g.next()).done)return r.value}
 
 // --- rozehraná partie: přežije obnovení stránky. Platí proti počítači a u hry dvou lidí na jednom PC, po síti drží stav server.
 // Při změně podoby stavu zvednout V, starší partie se pak nenabídne.
-const KLIC='podtlakem:partie',V=1;
+const KLIC='podtlakem:partie',V=2;
 /** Volá se před každým překreslením, ještě před animací, aby obnovení stránky nešlo použít k opakování výstřelu. */
 function zapis(){if(phase=='pick'||!hraje()||!bot&&me!=null)return;try{localStorage.setItem(KLIC,JSON.stringify({v:V,bot,s:{P,t,turn,phase,log:log.slice(0,8),tg,first,opened,ev}}))}catch(e){}}
 function partie(){try{const d=JSON.parse(localStorage.getItem(KLIC));return d?.v===V&&(!d.bot||UROVNE[d.bot])&&d.s?.P?.length==2?d:null}catch(e){return null}}
