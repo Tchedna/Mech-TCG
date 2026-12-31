@@ -1,0 +1,6 @@
+// node testy/spust.js [vteřin]: potřebuje playwright-core (cesta v PW) a prohlížeč (cesta v CHROME). Testuje sestavené hra.html.
+const{chromium}=require(process.env.PW||'playwright-core'),fs=require('fs'),path=require('path');const s=+(process.argv[2]||25)*1000;
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROME});
+const str=async()=>{const p=await b.newPage();p.js=[];p.on('pageerror',e=>p.js.push(e.message));await p.addInitScript("localStorage.setItem('podtlakem2:uvod',3);localStorage.setItem('podtlakem2:uvod2',3)");await p.goto('file://'+path.resolve(__dirname,'../hra.html'));for(const f of['karty.js','partie.js'])await p.addScriptTag({content:fs.readFileSync(path.join(__dirname,f),'utf8')});return p};
+const[a,c,d]=await Promise.all([str(),str(),str()]);const[k,p,q]=await Promise.all([a.evaluate(()=>testKaret()),c.evaluate(s=>partie(s),s),d.evaluate(s=>klikani(s),s)]);
+console.log(`Karty: ${k.n} kontrol, ${k.chyby.length} nesedí`);k.chyby.forEach(x=>console.log('  ✗',x));console.log('Partie:',JSON.stringify(p));console.log('Klikání:',JSON.stringify(q));console.log('Chyby JS:',[...a.js,...c.js,...d.js].slice(0,5));await b.close();process.exit(k.chyby.length||Object.keys(p.chyby).length||Object.keys(q.chyby).length?1:0)})().catch(e=>{console.log('SELHALO',e.message);process.exit(2)})
