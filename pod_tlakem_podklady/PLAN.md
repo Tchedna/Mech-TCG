@@ -67,6 +67,22 @@ Podklad je `Pod_Tlakem31_12_2026.zip`, popis v `PREDANI_nove_karty.md` a `NAHRAN
 - Profil má nový klíč `podtlakem2:profil`, takže hráči z webu začínají od nuly včetně levelu a statistik. Starý profil v prohlížeči zůstane ležet. Starý profil s přenosovým kódem jde načíst i se starou sbírkou.
 - Seznam karet `karty.html` se už nevytváří, na webu zůstal starý, nic na něj neodkazuje.
 
+## Turnaj pro tři (31. 12. 2026)
+- Jedna místnost a jeden odkaz `?t=KOD`. Tři zápasy 1–2, 2–3, 3–1, v dalším turnaji se pořadí posune (`dvojice()` v `online/api.php` i `online/online.js`, držet stejné).
+- V místnosti je navíc `tu` (hráči, číslo zápasu, výsledky), `tokeny` drží jen dvojici u stolu. Třetí má sedadlo 2 = divák: server mu místo karet v ruce a balíčků posílá jen jejich počet (`proDivaka()`) a tah od něj odmítne.
+- Ve hře `divak` a `turnaj` v `zdroj.html`; divák se dívá z místa hráče 1.
+- Pořadí: výhra 2, remíza 1, pak rozdíl skóre a skóre, úplná shoda = společné místo.
+- Další zápas spustí kdokoli z trojice. Vítěz, který si nestihl otevřít booster, ho dostane při začátku dalšího zápasu; když mezitím stránku obnovil, přijde o něj.
+- Kdo je přes 2 minuty pryč, tomu může soupeř vzít zápas 6 : 0 (bez zkušeností a boosteru).
+- „Náhodní mechové“ dřív brali i karty, které hráč nemá, teď jen vlastní.
+- Nesrovnalost po test-8: Světlonoš (M21) má na kartě novou schopnost, ale `side()` mu pořád ukazuje i soupeřovy karty v ruce. Rozhodne autor.
+
+## Mobilní verze: cílový telefon (zadal Zed 31. 12. 2026)
+Oukitel G6: displej 6,52″, 1280 × 576, 4 GB RAM, procesor Unisoc T615, Android 16, hra na šířku. Mobilní verze se bude přizpůsobovat jemu.
+- Displej má poměr stran 20 : 9, stůl hry 1720 × 720 (asi 21,5 : 9), takže rozhoduje výška a čitelnost textů na kartách.
+- Domněnka, ověřit na telefonu: prohlížeč hlásí menší rozměr než 1280 × 576 (podle hustoty displeje) a lišta prohlížeče ubere další výšku.
+- 4 GB RAM a slabší grafika: počítat s vypínáním videí a efektů (`data/efekty.js`), měřit plynulost.
+
 ## Co chybí
 - Z M4 (Poskok) odstraněné logo „Lumina“, nečitelný podpis a zbytek rámečku nahoře, ze Z11 (Hrudní plát) napodobený podpis (2026-12-29). U M4 zůstává starší rozmazané místo u paty stromu. Ověřit, že Lumina dovoluje použití bez loga, pak zrušit noindex v `build.py`.
 - Zahrát ve dvou ze dvou domácností. Z jedné IP ve dvou kartách ochrana Wedosu nezasáhla (2026-12-29).
@@ -94,3 +110,4 @@ Podklad je `Pod_Tlakem31_12_2026.zip`, popis v `PREDANI_nove_karty.md` a `NAHRAN
 2026-12-30 · Claude Code · rozehraná partie přežije obnovení stránky, šrámy na meších podle hodnosti · skriptem ověřeno obnovení uprostřed partie i závěrečného výbuchu, výsledek se započítá jednou; nasazeno na hlavní adresu
 2026-12-31 · Claude Code · Bradkův test-7 složený s webem ve větvi `test-7`, oprava výběru hol v `build.py` · tři partie po síti do konce (od 6. tahu se zmenšeným trupem, ať skončí dřív), pět dalších po 22 až 29 tazích utnutých, booster vítěze, odveta a obnovení stránky, stavy obou hráčů shodné; přenosový kód, soubor se sbírkou, 520 simulovaných partií bez chyby · zadání předal Zed
 2026-12-31 · Claude Code · Bradkův test-8 nahraný na hlavní adresu mucker.cz/games/pod-tlakem/ a sloučený do main · celá partie po síti u sebe, sbírka hosta do souboru a zpět, soubory na webu shodné se sestavením
+2026-12-31 · Claude Code · turnaj pro tři s divákem (větev `turnaj`) · skriptem tři prohlížeče celý turnaj (mechům od začátku ubraný trup, ať zápasy skončí dřív), odchod hráče a kontumace, obnovení stránky, čtvrtý zájemce, stejné přezdívky; hra ve dvou po síti do konce, u jednoho PC a proti počítači spuštěná · NENASAZENO, ve třech lidech nehráno

@@ -8,6 +8,11 @@
 #lo label{display:block;cursor:pointer}#lo #vzdor{width:1.1em;height:1.1em;margin:0 .3em 0 0;vertical-align:-.15em}#lo .pc button{font-size:1em;padding:.4em .9em;margin:.2em .2em .2em 0}
 #lo ul{margin:4vh 0;padding:2.5vh 0 0 1.1em;border-top:2px solid #b89b5e66;color:#cfc4a8}#lo li{margin-bottom:.4em}
 #chyba{color:#ff9d7a}#lo .sig{font-size:14px;color:#a89c80;margin:0}#lo .sig a{color:inherit}
+#tu{position:fixed;left:50%;top:8px;translate:-50% 0;z-index:9;width:max-content;max-width:max(300px,calc(100vw - 860px));font-size:16px;text-align:center}#tu[hidden]{display:none}
+#tu>button{width:auto;max-width:100%;padding:7px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#14110ef5;color:#f4ecd8;border:2px solid #b89b5e}#tu>button b{color:#ffd46b}
+#tup{margin:8px auto 0;width:min(440px,92vw);max-height:78vh;overflow:auto;box-sizing:border-box;background:#14110ef8;border:2px solid #b89b5e;border-radius:6px;padding:14px 18px;text-align:left}#tup[hidden]{display:none}#tup button{width:auto;padding:8px 16px}
+.tt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:0 0 .6em}.tt th,.tt td{padding:.3em .5em .3em 0;text-align:left;border-bottom:1px solid #b89b5e44}.tt th{font-weight:400;color:#b89b5e}.tt .ja{color:#ffe08a}.tz{margin:0 0 .8em;padding:0;list-style:none}.tz li{margin:0 0 .25em}.tz .ted{color:#ffd46b}
+.sturnajem #hl{top:52px}
 #hl{position:fixed;left:50%;top:8px;translate:-50% 0;z-index:8;background:#9c2a18;padding:6px 14px;border-radius:3px;font-weight:800;pointer-events:none}
 #lo,#chl,#chi{user-select:text;-webkit-user-select:text}
 #ch{position:fixed;right:132px;top:8px;z-index:8;width:min(340px,40vw);display:flex;flex-direction:column;align-items:flex-end;font-size:16px;pointer-events:none}:fullscreen #ch{right:8px}#ch[hidden],#ch [hidden]{display:none}
@@ -19,27 +24,33 @@
 </style>
 <div id="hl" role="status" hidden></div>
 <div id="ch" hidden><div id="cht" role="status" hidden></div><button id="chb" aria-expanded="false" title="Enter">Chat</button><div id="chp" hidden><div id="chl" role="log"></div><form id="chf"><input id="chi" maxlength="200" autocomplete="off" placeholder="Napiš soupeři" aria-label="Zpráva soupeři"><button>Poslat</button></form></div></div>
+<div id="tu" hidden><button id="tub" aria-expanded="false" aria-controls="tup"></button><div id="tup" hidden></div></div>
 <div id="lo"><div class="obr" style="background-image:url(__M1__)"></div><div class="txt">
 <h1>Pod tlakem</h1>
 <div data-kdy="uvod">
-<p><b>Mírně upraveno – testovací verze.</b></p><p>Souboj parních mechů pro dva. Každý hraje u&nbsp;svého počítače, soupeři stačí poslat odkaz.</p></div>
+<p><b>Mírně upraveno – testovací verze.</b></p><p>Souboj parních mechů pro dva, nebo turnaj pro tři. Každý hraje u&nbsp;svého počítače, soupeři stačí poslat odkaz.</p></div>
 <p id="pf" data-kdy="uvod cekam pozvanka"></p>
 <p id="chyba" data-kdy="chyba"></p>
 <p data-kdy="uvod chyba"><button id="zaloz">Založit hru</button></p>
+<p data-kdy="uvod" class="pc">Jste tři? <button id="chciturnaj">Turnaj pro tři</button></p>
+<form data-kdy="jmeno" id="tform"><p id="tuvod"></p><label>Tvoje přezdívka <input id="tjm" maxlength="14" autocomplete="off" required></label><p><button id="tjdi"></button></p></form>
+<div data-kdy="tcekam"><p id="tkdo"></p><p>Pošli oběma tenhle odkaz. Jakmile budete tři, první zápas začne sám.</p><input id="todkaz" readonly aria-label="Odkaz do turnaje"><p><button id="tkopiruj">Kopírovat odkaz</button></p></div>
+<div data-kdy="tmezi" id="tmezi"></div>
 <p data-kdy="uvod" class="pc"><button id="pokracuj" hidden></button></p>
 <p data-kdy="uvod" class="pc">Nebo hraj sám proti počítači: <button data-bot="ucen">Učeň</button> <button data-bot="mechanik">Mechanik</button> <button data-bot="velitel">Velitel</button></p>
 <p data-kdy="uvod"><label><input type="checkbox" id="vzdor"> Poslední vzdor: kdo prohrává na body, tomu další mech nastoupí s&nbsp;nejsilnější zbraní z&nbsp;odhozu a&nbsp;může s&nbsp;ní hned vystřelit.</label></p>
 <div data-kdy="cekam"><p>Pošli soupeři tenhle odkaz. Jakmile hru přijme, začne se hrát.</p>
 <input id="odkaz" readonly aria-label="Odkaz pro soupeře"><p><button id="kopiruj">Kopírovat odkaz</button></p></div>
 <div data-kdy="pozvanka"><p>Soupeř tě zve na souboj parních mechů. Hraje se v&nbsp;prohlížeči na počítači.</p><p><button id="prijmi">Přijmout výzvu</button></p></div>
-<p data-kdy="rozdava">Čeká se na soupeře, až se rozdají karty.</p>
+<p data-kdy="rozdava">Čeká se na soupeře, až se rozdají karty.</p><p data-kdy="rozdava"><button id="trozdava" hidden>Soupeř je pryč, vzít si výhru</button></p>
 <ul><li>Vyber až 3&nbsp;mechy, dohromady nejvýš za 6&nbsp;bodů, a&nbsp;5&nbsp;hrdinů do&nbsp;balíčku. Díly do&nbsp;balíčku si můžeš poskládat podle sebe.</li>
 <li>Za každou dohranou partii dostaneš zkušenosti, i&nbsp;za prohru. Level přináší boostery s&nbsp;novými kartami, tituly a&nbsp;místo na&nbsp;další balíčky.</li>
 <li>V&nbsp;tahu přilož uhlí a&nbsp;vylož tolik dílů a&nbsp;hrdinů, kolik ti dovolí pára a&nbsp;nosnost. Pak vystřel: klikni na svou zbraň a&nbsp;pak na cíl u&nbsp;soupeře. Nová zbraň může střílet až v&nbsp;dalším tahu a&nbsp;do té doby na ni soupeř nemůže mířit. Místo útoku můžeš natlakovat.</li>
 <li>Víc páry znamená silnější ránu. Od&nbsp;9&nbsp;páry ti ale může vybuchnout vlastní mech.</li>
 <li>Za zničeného mecha dostaneš tolik bodů, kolik má hodnotu. Vyhrává 6&nbsp;bodů, nebo když soupeři mechové dojdou.</li>
 <li>Před první hrou si otevřeš tři boostery, další dostaneš za výhru a&nbsp;za nový level. Karty z&nbsp;nich ti zůstanou v&nbsp;profilu a&nbsp;můžeš si z&nbsp;nich stavět balíčky.</li>
+<li>Turnaj pro tři: každý s&nbsp;každým, celkem tři zápasy na jeden odkaz. Kdo zrovna nehraje, kouká u&nbsp;sebe na ostatní a&nbsp;může psát do chatu. Karty v&nbsp;ruce nevidí.</li>
 <li>Pravým tlačítkem kartu zvětšíš, tažením ji nakloníš. Klávesou Enter otevřeš chat.</li>
-<li>Průběh partií se ukládá kvůli ladění hry, bez jmen, IP adres a&nbsp;chatu. Profil je v&nbsp;tomhle prohlížeči, na server jde, až když si vytvoříš přenosový kód. Přezdívku a&nbsp;jména mechů vidí soupeř.</li></ul>
+<li>Průběh partií se ukládá kvůli ladění hry, bez jmen, IP adres a&nbsp;chatu. Profil je v&nbsp;tomhle prohlížeči, na server jde, až když si vytvoříš přenosový kód. Přezdívku a&nbsp;jména mechů vidí soupeř, v&nbsp;turnaji i&nbsp;třetí hráč.</li></ul>
 <p class="sig">© 2026 mucker.cz — všechna práva vyhrazena · postaveno s&nbsp;<a href="https://mucker.cz/love.html" target="_blank" aria-label="láskou">♥</a> · <a href="https://mucker.cz/soukromi.html" target="_blank">Soukromí a&nbsp;cookies</a></p>
 </div></div>

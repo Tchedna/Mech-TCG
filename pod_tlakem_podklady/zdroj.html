@@ -90,7 +90,10 @@ let P,t,turn,phase,log,tg,hist;
 // me: null = dva u jednoho PC, 0/1 = kdo jsem ve hře po síti (nastavuje online/online.js)
 // bot: '' = člověk, jinak obtížnost soupeře 2 (data/bot.js). ticho = počítač zkouší tahy nanečisto, nic se nekreslí. zaBota = právě táhne on.
 let bot='',ticho=false,zaBota=false;
-let me=null;const ja=()=>me??t,moje=()=>me==null||me==t||zaBota;
+let me=null;const ja=()=>me??t,moje=()=>!divak&&(me==null||me==t||zaBota);
+// Turnaj pro tři (online/online.js): divak = tenhle zápas jen sleduju, dívám se z místa hráče 1 a karty v ruce nemá nikdo odkryté.
+// turnaj = {sedi: jména dvojice u stolu, ...} nebo null.
+let divak=false,turnaj=null;
 // Poslední vzdor: volba zakladatele hry, zůstává v prohlížeči. Do hry se přenáší v P[0].vz, takže ji zná i soupeř po síti.
 const chceVzdor=()=>{try{return localStorage.getItem('podtlakem:vzdor')!='0'}catch(e){return true}};
 function prepniVzdor(){const z=!P[0].vz;try{localStorage.setItem('podtlakem:vzdor',z?1:0)}catch(e){}P[0].vz=z?1:0;render()}
@@ -133,7 +136,7 @@ function begin(){const p=P[t];phase='play';tg='trup';for(const q of P)if(!q.d.le
 function vezmi(i){const p=P[t];if(phase!='havran'||!moje())return;p.hand.push(p.vyb[i]);p.d.unshift(p.vyb[1-i]);p.vyb=null;p.fresh=(p.fresh||0)+1;phase='play';say(`Hráč ${t+1}: CGJ vybral kartu`);render()}
 function pick(k){const p=P[t],i=p.hg.indexOf(k);if(i<0){if(p.hg.length<3)p.hg.push(k)}else p.hg.splice(i,1);render()}
 // Tři různí mechové, dohromady přesně za 6 bodů.
-function nahodnyHangar(){const p=P[t];if(phase!='pick'||!moje())return;do p.hg=mix(Object.keys(M)).slice(0,3);while(sum(p)!=6);render()}
+function nahodnyHangar(){const p=P[t];if(phase!='pick'||!moje())return;const moji=Object.keys(M).filter(k=>vlastni(t,k));do p.hg=mix([...moji]).slice(0,3);while(sum(p)>6||sum(p)<5);render()}
 const sum=p=>p.hg.reduce((s,k)=>s+M[k][1],0);
 // Vybraní hrdinové zůstávají v prohlížeči i pro další hru.
 const klicH=i=>'podtlakem:hrdinove'+(me==null?i+1:'');
@@ -289,7 +292,7 @@ function pridej(i,karty){if(vProfilu(i))return Profil.pridej(karty);const q=klic
 // Fólie nahrazuje stejnou základní kartu. Nejvzácnější jde na první kopii, další fólie na další.
 function folie(i){const o={};for(const[k,f]of sbirka(i).filter(x=>x[1]&&(x[1]!='hol'||HOLO.includes(x[0]))).sort((a,b)=>PORADI.indexOf(b[1])-PORADI.indexOf(a[1]))){const p=KOPIE.find(p=>!o[k+p]);if(p!=null)o[k+p]=f}return o}
 // Soupeř se o mých fóliích dozví, až potvrdím hangár.
-const fol=(i,k)=>(P[i].f||(me==null||i==me?folie(i):{}))[k]||'';
+const fol=(i,k)=>(P[i].f||(me==null||i==me&&!divak?folie(i):{}))[k]||'';
 const cisloZ=(k,i)=>{try{return +localStorage.getItem('podtlakem2:'+k+(vProfilu(i)?'':'2'))||0}catch(e){return pamet[k+i]||0}};
 const zapisZ=(k,i,n)=>{pamet[k+i]=n;try{localStorage.setItem('podtlakem2:'+k+(vProfilu(i)?'':'2'),n)}catch(e){}};
 function losuj(i){const b=losujBooster([...Object.keys(M),...Object.keys(E)].filter(k=>k!='U1'),k=>vlastni(i,k),cisloZ('sucho',i));zapisZ('sucho',i,b.some(c=>c.r=='L')?0:cisloZ('sucho',i)+1);return b.map(c=>({...c,n:NAZEV_R[c.r]+(c.f?' · '+FOILY[c.f]:'')}))}
@@ -298,7 +301,7 @@ function otevri(i,po=()=>render()){const b=losuj(i);pridej(i,b.map(c=>[c.k,c.f])
 function uvodni(i){const n=cisloZ('uvod',i);if(n>=3)return;zapisZ('uvod',i,n+1);otevri(i,()=>{render();uvodni(i)})}
 function vyhra(){opened=true;otevri(vitez());render()}
 // Přezdívka a jména mechů přijdou od soupeře. Server pouští jen prostý text, tady je pojistka.
-const cist=s=>String(s??'').replace(/[<>&"'`]/g,'').slice(0,14),jmH=i=>bot&&i?'Počítač':cist(P[i].j)||(bot?'Ty':`Hráč ${i+1}${i==me?' (ty)':''}`);
+const cist=s=>String(s??'').replace(/[<>&"'`]/g,'').slice(0,14),jmH=i=>turnaj?cist(turnaj.sedi[i])+(i==me&&!divak?' (ty)':''):bot&&i?'Počítač':cist(P[i].j)||(bot?'Ty':`Hráč ${i+1}${i==me?' (ty)':''}`);
 // Šrámy mecha s hodností (1 až 3), jen vzhled: zahojené škrábance a záplaty. Jsou vybledlé, ať se nepletou s poškozením z partie.
 function sramy(k,h){h=Math.min(3,Math.max(0,h|0));if(!h)return'';const vse=PTS[k]||[[40,30],[60,40],[45,55],[55,25],[35,45]];let n=[...k].reduce((a,b)=>a*31+b.charCodeAt(0),11);const r=()=>(n=n*16807%2147483647)/2147483647;
 const od=vse.length-1,m=j=>{const[x,y]=vse[(od-j*2+vse.length*2)%vse.length];return`left:${Math.max(34,Math.min(64,x))}%;top:${Math.max(20,Math.min(66,y))}%;rotate:${r()*60-30|0}deg;`};
@@ -308,8 +311,8 @@ function side(i){maj=i;const p=P[i],m=p.m,o=i?885:0,mine=i==t&&phase=='play'&&mo
 let h=box(i?1490:40,590,190,100,`<h2 style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"${p.l?` title="level ${+p.l}"`:''}>${jmH(i)}: ${p.pts}/6</h2>${m?`<p>Pára ${m.st}${riziko(m)?', hrozí výbuch':''}</p><div class="st">${[...Array(10)].map((_,n)=>`<i class="${n<m.st?'f':''} ${n>7?'x':''}"></i>`).join('')}</div>`:''}`,dark+'padding:6px');
 const px=i?1375:255;
 h+=`<div class="a deck" data-n="Zbývá karet: ${p.d.length}" style="left:${px}px;top:582px;width:90px;height:126px">${p.d.length||phase=='pick'?card('R1','','','width:90px'):'<div style="height:122px;border:2px dashed #b89b5e88;border-radius:10px;display:grid;place-content:center">prázdný balíček</div>'}</div>`;
-if(i!=ja()&&P[ja()].m?.k=='M21')h+=box(i?1376-62-p.hand.length*22:350,604,62+p.hand.length*22,90,p.hand.map((k,n)=>card(k,'','',`position:absolute;left:${n*22}px;width:62px`)).join(''),'').replace('class="a"','class="a ruka"');
-else if(i!=ja())h+=box(i?1265:355,610,80,90,p.hand.map((_,n)=>card('R1','','',`position:absolute;left:${n*8}px;width:46px;transform:rotate(${(n-p.hand.length/2)*4}deg)`)).join(''));
+if(!divak&&i!=ja()&&P[ja()].m?.k=='M21')h+=box(i?1376-62-p.hand.length*22:350,604,62+p.hand.length*22,90,p.hand.map((k,n)=>card(k,'','',`position:absolute;left:${n*22}px;width:62px`)).join(''),'').replace('class="a"','class="a ruka"');
+else if(i!=ja()||divak)h+=box(i?1265:355,610,80,90,p.hand.map((_,n)=>card('R1','','',`position:absolute;left:${n*8}px;width:46px;transform:rotate(${(n-p.hand.length/2)*4}deg)`)).join(''));
 h+=box(o+40,4,755,22,`V hangáru: ${p.hg.map(k=>M[k][0]).join(', ')||'nic'}`);
 if(!m)return h;
 h+=box(o+235,30,364,510,card(m.k,(i==t?'on ':'')+(riziko(m)?'kotel ':'')+(foe?'tg':''),foe?"aim('trup')":'','width:364px;height:510px',sramy(m.k,+p.mh?.[m.k])+(foe?`<b class="hit">−${dmgOf(sel,'trup')}</b>`:'')+`<b class="n" style="left:8px;background:#8a6a24" title="pancíř">${armor(m)}<small>pancíř</small></b><b class="n" style="right:8px;background:#7a2e35" title="trup">${m.hp}<small>trup</small></b>${p.mh?.[m.k]?`<i class="ram h${+p.mh[m.k]}"></i>`:''}<div class="cap"><b>${M[m.k][0]}${p.mj?.[m.k]?` „${cist(p.mj[m.k])}“`:''}</b>, nosnost ${load(m)}/${M[m.k][4]}. ${nb(M[m.k][5])}</div>`));
@@ -320,32 +323,33 @@ const e=E[a.k],nova=i!=t&&phase=='play'&&!a.hero&&kryta(a),cil=foe&&!a.hero&&!no
 const cls=(!a.hero&&a.hp<=e[2]/2?'dmg ':'')+(fire?'ready ':'')+(mine&&!a.hero&&sel===a.j?'sel ':'')+(cil?'tg':'');
 h+=box(x,y,sw,sh,card(a.c||a.k,cls,fire?`choose(${a.j})`:cil?`aim(${a.j})`:'',`width:${sw}px;height:${sh}px`,(mine?`<button class="off" onclick="event.stopPropagation();unmount('${a.k}',${a.hero?-1:a.j})" ${m.st<1?'disabled':''}>Sundat −1</button>`:'')+(cil?`<b class="hit">−${dmgOf(sel,a.j)}${pruraz(sel,a.j)?`<small>trup −${pruraz(sel,a.j)}</small>`:''}</b>`:'')+`${!a.hero&&a.hp<=e[2]/2?`<div class="pen">${e[3]?'Poškozeno: −1':'Poškozeno'}</div>`:''}<div class="cap"${rows>3?' style="left:0;right:0;font-size:12px;line-height:13px"':a.hero||rows>2?' style="font-size:13px;line-height:15px"':''}>${a.hero?`<b>${e[0]}</b><br>${nb(e[5])}`:`${e[0]} ${a.hp}/${e[2]}`}${e[3]&&!(mine&&a.od===turn)?`<br>poškození ${e[3]}`:''}${!a.hero&&e[3]&&a.hp<=e[2]/2?' (−1)':''}${mine&&e[3]?a.od===turn?'<br>útočí až příští tah':`, výstřel ${e[4]}`:''}${nova?'<br>nová, mířit na ni nejde':''}</div>`))}
 return h}
-function mid(){const p=P[t],J=moje();let h=`<h2>${phase=='over'?'Konec zápasu':me==null?'Hraje hráč '+(t+1):J?'Jsi na tahu':bot?'Hraje počítač':'Hraje soupeř'}</h2>`;
-if(phase=='over'&&me!=null)h+=`<p>${vitez()==2?'Remíza.':vitez()==me?'Vyhráváš.':'Prohráváš.'}</p>`+(typeof Profil!='undefined'?Profil.poHre():'');
-if(!J&&phase!='over'&&phase!='play')h+=`<p>${phase=='pick'?'Soupeř si vybírá mechy a hrdiny.':phase=='havran'?'Soupeř vybírá kartu od havrana.':'Soupeř nasazuje mecha.'}</p>`;
+function mid(){const p=P[t],J=moje();let h=`<h2>${phase=='over'?'Konec zápasu':me==null?'Hraje hráč '+(t+1):J?'Jsi na tahu':bot?'Hraje počítač':turnaj?'Hraje '+cist(turnaj.sedi[t]):'Hraje soupeř'}</h2>`;
+if(phase=='over'&&me!=null)h+=`<p>${vitez()==2?'Remíza.':divak?'Vítěz: '+cist(turnaj.sedi[vitez()]):vitez()==me?'Vyhráváš.':'Prohráváš.'}</p>`+(typeof Profil!='undefined'&&!divak?Profil.poHre():'');
+if(!J&&phase!='over'&&phase!='play')h+=`<p>${turnaj?cist(turnaj.sedi[t]):'Soupeř'} ${phase=='pick'?'si vybírá mechy a&nbsp;hrdiny.':phase=='havran'?'vybírá kartu od havrana.':'nasazuje mecha.'}</p>`;
 if(J&&phase=='pick')h+=`<p>Vyber mechy, hrdiny a balíček.</p><p>Mechy ${p.hg.length}/3, body ${sum(p)}/6, hrdinové ${hrd(t).length}/${HRDINU}</p><button onclick="confirmPick()" ${p.hg.length&&sum(p)<=6&&hrd(t).length==HRDINU?'':'disabled'}>Potvrdit hangár</button><div style="display:flex;gap:4px"><button style="font-size:13px;white-space:nowrap" onclick="nahodnyHangar()">Náhodní mechové</button>${bot&&document.getElementById('lo')?'<button style="font-size:13px" onclick="location.href=location.pathname">Úvod</button>':''}</div><button onclick="Profil.otevri('balicky')">Balíček: ${cist(balicekH(t).n)}</button>${(me==null||bot)&&!P.some(q=>q.d.length)?`<button onclick="prepniVzdor()" title="Kdo prohrává na body, tomu další mech nastoupí s nejsilnější zbraní z odhozu a může s ní hned vystřelit.">Poslední vzdor: ${P[0].vz?'zapnutý':'vypnutý'}</button>`:`<p>Poslední vzdor je ${P[0].vz?'zapnutý':'vypnutý'}.</p>`}`;
 if(J&&(phase=='first'||phase=='deploy')){h+='<p>Klikni na mecha, kterého nasadíš.</p>';const n=phase=='deploy'&&maVzdor()?vzdorZ(p):-1;if(n>=0)h+=`<p>Poslední vzdor: vezme si z odhozu ${E[zk(p.bin[n])][0]} a může hned střílet.</p>`}
 if(J&&phase=='play'){const m=p.m;if(turn==1)h+='<p>V prvním tahu se neútočí.</p>';else if(P[1-t].m){h+=`${riziko(m)?`<p>Výbuch ${riziko(m)*100} %${has(P[1-t].m,'Z5')&&riziko(m)<1?' (z toho 25 dělá soupeřovo Čtyřdělo)':''}</p>`:''}<button onclick="choose(-1)" class="${sel===-1?'sel':''}" ${jdeN()?'':'disabled'}>${LETA.test(P[1-t].m.k)?'Narazit nejde, soupeř létá':`Narazit (pára ${cenaN(m)})`}</button>`}
 if(rez())h+='<p>Karty došly, mech rezaví: na&nbsp;konci tahu −1&nbsp;trup.</p>';
 h+=`<button onclick="whistle()" ${lizne(p)?'':'disabled'}>${p.d.length?`Líznout kartu (pára ${cenaL(m)})`:'Balíček je prázdný'}</button>${turn>1&&moje()?`<button onclick="natlakuj()">Natlakovat +2 (místo útoku)</button>`:""}<button onclick="end(false)">Ukončit tah</button>`}
-if(phase=='over'&&!opened&&vitez()!=2&&(me==null||vitez()==me))h+=`<button onclick="vyhra()">Vítěz: otevřít booster</button>`;
-if(phase!='pick'&&(me==null||bot&&(phase=='over'||moje()))||phase=='over'&&(opened||vitez()==me||vitez()==2))h+=`<button onclick="init()">Nová hra</button>${bot&&document.getElementById('lo')?'<button onclick="location.href=location.pathname">Zpět na úvod</button>':''}`;
-return box(803,30,114,510,h+log.slice(0,bot?6:4).map(l=>`<p>${bot?l.replace('Hráč 2','Počítač').replace('hráč 2','počítač'):l}</p>`).join(''),dark+'padding:5px;overflow:auto')}
+if(phase=='over'&&!opened&&vitez()!=2&&!divak&&(me==null||vitez()==me))h+=`<button onclick="vyhra()">Vítěz: otevřít booster</button>`;
+if(turnaj){if(phase=='over')h+=turnaj.tlacitko()}
+else if(phase!='pick'&&(me==null||bot&&(phase=='over'||moje()))||phase=='over'&&(opened||vitez()==me||vitez()==2))h+=`<button onclick="init()">Nová hra</button>${bot&&document.getElementById('lo')?'<button onclick="location.href=location.pathname">Zpět na úvod</button>':''}`;
+return box(803,30,114,510,h+log.slice(0,bot?6:4).map(l=>`<p>${bot?l.replace('Hráč 2','Počítač').replace('hráč 2','počítač'):turnaj?l.replace('Vyhrál hráč','Vítěz: hráč').replace(/hráč ([12])/i,(_,n)=>cist(turnaj.sedi[n-1])):l}</p>`).join(''),dark+'padding:5px;overflow:auto')}
 const choosing=()=>['pick','first','deploy'].includes(phase);
 function render(){if(busy||ticho)return;if(typeof Bot!='undefined')Bot.zapis();if(ev&&ev.n!==videno&&document.createElement){videno=ev.n;busy=true;$('#z').style.display='none';$('#g').style.pointerEvents='none';efekt(ev,()=>{busy=false;$('#g').style.pointerEvents='';render()})}else kresliStul()}
 // Ruka leží uprostřed; když je dlouhá, uhne soupeřovým kartám a balíčku, a teprve potom se její karty přikrývají mezi sebou.
 const vyskaNavic=()=>Math.max(0,(innerHeight/Math.min(innerWidth/1720,innerHeight/720)-720)/2);
 let KW=102;// šířka karty v ruce
 function mistoRuky(){const n=P[1-ja()].hand.length,vidi=false,[l,r]=ja()?[vidi?420+n*22:355+Math.max(46,38+n*8)+n*1.1+6,1367]:[353,vidi?1306-n*22:1259-n*1.1],N=P[ja()].hand.length;KW=Math.round(Math.max(102,Math.min(158,(146+vyskaNavic())/1.4,(r-l)/Math.max(1,N)-6)));const w=Math.min(N*(KW+6),r-l);return[Math.max(l,Math.min(r-w,860-w/2)),w]}
-function kresliStul(){if(phase=='over'&&hraje()&&typeof Profil!='undefined')Profil.konec();$('#z').style.display='none';const p=P[ja()],J=moje();let h;maj=ja();
-if(choosing()&&(J||phase!='deploy')){const list=phase=='pick'&&(J||!p.hg.length)?Object.keys(M).filter(k=>vlastni(ja(),k)):p.hg;
+function kresliStul(){if(phase=='over'&&hraje()&&!divak&&typeof Profil!='undefined')Profil.konec();$('#z').style.display='none';const p=P[ja()],J=moje();let h;maj=ja();
+if(choosing()&&!divak&&(J||phase!='deploy')){const list=phase=='pick'&&(J||!p.hg.length)?Object.keys(M).filter(k=>vlastni(ja(),k)):p.hg;
 const vyber=J&&phase=='pick',dve=list.length>7,tri=list.length>22,rada='display:flex;justify-content:center;gap:';
 h=box(0,dve?26:150,1720,dve?412:310,list.map(k=>card(k,phase=='pick'&&!p.hg.includes(k)?'used':'ready'+(vyber?' sel':''),!J?'':phase=='pick'?`pick('${k}')`:`deploy('${k}')`,`width:${tri?108:dve?142:210}px`,popM(k))).join(''),rada+(dve?(tri?'6px':'12px')+';flex-wrap:wrap;align-content:flex-start':'20px'))+(vyber?box(20,452,1450,230,HRDINOVE.filter(k=>vlastni(t,k)).map(k=>card(k,hrd(t).includes(k)?'ready sel':'used',`pickH('${k}')`,`width:${HRDINOVE.length>8?136:154}px`,popE(k))).join(''),rada+'8px'):'')+mid().replace('left:803px;top:30px;width:114px;height:510px',vyber?'left:1480px;top:442px;width:226px;height:276px':'left:710px;top:480px;width:300px;height:230px')}
-else{const f=p.hand.length-(p.fresh||0),N=p.hand.length,[hx,hw]=mistoRuky();h=side(0)+side(1)+mid()+`<div class="a" id="h" style="left:${hx}px;width:${hw}px">${(maj=ja(),p.hand).map((k,i)=>card(k,(can(k)?'':'used ')+(i>=f?'new':''),`play(${i})`,`width:${KW}px;`+(N*(KW+6)>hw?`margin:0 ${((hw-KW)/(N-1)-KW)/2}px`:''),(J&&phase=='play'&&!p.coal&&zk(k)!='U1'?`<button class="burn" onclick="event.stopPropagation();burn(${i})">Spálit +1</button>`:'')+popE(zk(k)))).join('')}</div>`;p.fresh=0;
+else{const f=p.hand.length-(p.fresh||0),N=p.hand.length,[hx,hw]=mistoRuky();h=side(0)+side(1)+mid()+`<div class="a" id="h" style="left:${hx}px;width:${hw}px">${(maj=ja(),divak?[]:p.hand).map((k,i)=>card(k,(can(k)?'':'used ')+(i>=f?'new':''),`play(${i})`,`width:${KW}px;`+(N*(KW+6)>hw?`margin:0 ${((hw-KW)/(N-1)-KW)/2}px`:''),(J&&phase=='play'&&!p.coal&&zk(k)!='U1'?`<button class="burn" onclick="event.stopPropagation();burn(${i})">Spálit +1</button>`:'')+popE(zk(k)))).join('')}</div>`;p.fresh=0;
 if(J&&phase=='havran')h+=`<div class="a" id="hv" style="left:560px;top:96px;width:600px;height:440px;${dark}z-index:6;padding:12px"><h2>Havran přinesl dvě karty</h2><p>Jednu si vezmi, druhá půjde dospod balíčku.</p><div style="display:flex;gap:30px;justify-content:center;margin-top:12px">${p.vyb.map((k,i)=>card(k,'ready',`vezmi(${i})`,'width:236px',`<div class="cap">${c1(zk(k))}</div>`)).join('')}</div></div>`}
 const c=hint();if(c&&!choosing())h+=`<div class="a" id="co" style="left:590px;top:1px;width:540px;height:28px">${c}</div>`;
 skryjTip();$('#g').innerHTML=h;autoKonec();typeof Bot!='undefined'&&Bot.krok();
-if(phase=='pick'&&hraje()&&cisloZ('uvod',ja())<3&&document.getElementById('bal')?.style.display!='flex')uvodni(ja())}
+if(phase=='pick'&&hraje()&&!divak&&cisloZ('uvod',ja())<3&&document.getElementById('bal')?.style.display!='flex')uvodni(ja())}
 // Bublina s celým textem karty: ukáže se po chvíli nad kartou, písmo se se stolem nezmenšuje.
 const tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.append(tip);let tipT;
 function skryjTip(){clearTimeout(tipT);tip.style.display='none'}
