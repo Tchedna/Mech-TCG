@@ -44,6 +44,7 @@ Hra proti počítači, popisky na kartách v ruce i v hangáru, bublina s celým
 - Riziko: slabého mecha se může vyplatit obětovat schválně. Sledovat při hraní; pojistka by byla dát vzdor až od ztráty 2 bodů.
 - Partie proti počítači se neukládají na server, drží je prohlížeč (`podtlakem:partie`, `zapis()` a `pokracuj()` v `data/bot.js`) a po obnovení stránky jdou dohrát z úvodu. Ukládá se před animací, takže obnovením nejde opakovat výstřel. Totéž platí pro hru dvou lidí u jednoho PC. Výhra dá booster stejně jako proti člověku.
 
+- Návrat k verzi před Bradkovým test-8: značka `web-hlavni-2026-12-30-obnova`, stejný postup jako níž, nahrát celou složku `data/`, `hry.php` a nakonec `index.html`. Staré sbírky v prohlížečích zůstaly.
 - Návrat k verzi s profilem, ale bez obnovení partie a šrámů: značka `web-hlavni-2026-12-30-profil`, stejný postup, nahrát `data/profil.js`, `data/bot.js` a nakonec `index.html`.
 - Návrat k verzi před profilem: značka `web-hlavni-2026-12-30`, stejný postup, nahrát `api.php`, `data/bot.js` a nakonec `index.html`. Složku `profily/` na serveru nechat.
 - Návrat k verzi z 29. 12.: značka `web-hlavni-2026-12-29`. `git switch --detach web-hlavni-2026-12-29`, `python build.py`, na `/www/games/pod-tlakem/` nahrát `karty.html` a nakonec `index.html`. Značka `web-test-2026-12-29` je tatáž hra s popiskem zkušební verze.
@@ -59,13 +60,13 @@ Hra proti počítači, popisky na kartách v ruce i v hangáru, bublina s celým
 - Výsledky počítá prohlížeč hráče, kdo umí vývojářské nástroje, může si zkušenosti připsat. Level nic silnějšího nedává, takže to nevadí.
 - Zatím ne: tažení, turnaje a začátek s omezenými kartami v nich (zadal Zed 30. 12., návrh má v poznámkách).
 
-## Verze test-7 od Bradka (31. 12. 2026, větev `test-7`, NENASAZENO)
-Podklad je `Pod_Tlakem31_12_2026.zip`, popis v `PREDANI_nove_karty.md`. Vychází z hlavní verze z 30. 12., nic z ní nechybí. Test-8 (sbírka hosta do souboru) v repu zatím není.
+## Verze test-8 od Bradka (31. 12. 2026, je hlavní)
+Podklad je `Pod_Tlakem31_12_2026.zip`, popis v `PREDANI_nove_karty.md` a `NAHRANI_NA_WEB.md`. Vychází z hlavní verze z 30. 12., nic z ní nechybí. Test-8 přidává proti test-7 jen sbírku hosta do souboru (`data/profil.js`). Na hlavní adresu nahráno na Zedův pokyn.
 - `build.py`: hola se berou podle seznamu `HOLO` v `data/booster.js`, ne podle obsahu `data/`, jinak by se na web dostala i nepoužitá.
 - Síla sbírky, Mechanik proti Mechanikovi se vzdorem: startovní sada porazí náhodný balíček ze všech karet jen v 13 % partií (180 partií, 95% interval zhruba 9 až 19 %). Startovní proti startovní 55 % pro hráče 1 (160 partií), plná proti plné 54 % (180 partií), v mezích náhody.
-- Profil má nový klíč `podtlakem2:profil`, takže hráči z webu začnou od nuly včetně levelu a statistik. Starý profil v prohlížeči zůstane ležet. Starý profil s přenosovým kódem jde načíst i se starou sbírkou.
+- Profil má nový klíč `podtlakem2:profil`, takže hráči z webu začínají od nuly včetně levelu a statistik. Starý profil v prohlížeči zůstane ležet. Starý profil s přenosovým kódem jde načíst i se starou sbírkou.
 - V úvodu (`online/lobby.html`) neplatí dva texty: „Před první hrou si otevřeš booster“ (jsou tři) a „ne silnější karty“ (booster je teď dává).
-- Seznam karet `karty.html` se už nevytváří, na webu by zůstal starý.
+- Seznam karet `karty.html` se už nevytváří, na webu zůstal starý, nic na něj neodkazuje.
 
 ## Co chybí
 - Z M4 (Poskok) odstraněné logo „Lumina“, nečitelný podpis a zbytek rámečku nahoře, ze Z11 (Hrudní plát) napodobený podpis (2026-12-29). U M4 zůstává starší rozmazané místo u paty stromu. Ověřit, že Lumina dovoluje použití bez loga, pak zrušit noindex v `build.py`.
@@ -92,4 +93,5 @@ Podklad je `Pod_Tlakem31_12_2026.zip`, popis v `PREDANI_nove_karty.md`. Vycház�
 2026-12-30 · Claude Code · zkušební verze ve větvi `zkusebni`: hra proti počítači (3 obtížnosti), čitelné karty, hodnoty v hangáru, Poslední vzdor; měření v PLAN.md, partie proti počítači a partie po síti ve dvou prohlížečích klikáním · Zed ji téhož dne povýšil na hlavní: mucker.cz/games/pod-tlakem/ s popiskem „Mírně upraveno – testovací verze“, sloučeno do main
 2026-12-30 · Claude Code · profil, statistiky, level, stavba balíčku, přenosový kód (`data/profil.js`, `online/profil.php`) · skriptem dohrané partie proti Učňovi a po síti, přenos kódu mezi dvěma prohlížeči i s výpadkem sítě, bez chyb; nasazeno na hlavní adresu
 2026-12-30 · Claude Code · rozehraná partie přežije obnovení stránky, šrámy na meších podle hodnosti · skriptem ověřeno obnovení uprostřed partie i závěrečného výbuchu, výsledek se započítá jednou; nasazeno na hlavní adresu
-2026-12-31 · Claude Code · Bradkův test-7 složený s webem ve větvi `test-7`, oprava výběru hol v `build.py` · tři partie po síti do konce (od 6. tahu se zmenšeným trupem, ať skončí dřív), pět dalších po 22 až 29 tazích utnutých, booster vítěze, odveta a obnovení stránky, stavy obou hráčů shodné; přenosový kód, soubor se sbírkou, 520 simulovaných partií bez chyby · NENASAZENO, čeká na Zeda
+2026-12-31 · Claude Code · Bradkův test-7 složený s webem ve větvi `test-7`, oprava výběru hol v `build.py` · tři partie po síti do konce (od 6. tahu se zmenšeným trupem, ať skončí dřív), pět dalších po 22 až 29 tazích utnutých, booster vítěze, odveta a obnovení stránky, stavy obou hráčů shodné; přenosový kód, soubor se sbírkou, 520 simulovaných partií bez chyby · zadání předal Zed
+2026-12-31 · Claude Code · Bradkův test-8 nahraný na hlavní adresu mucker.cz/games/pod-tlakem/ a sloučený do main · celá partie po síti u sebe, sbírka hosta do souboru a zpět, soubory na webu shodné se sestavením
