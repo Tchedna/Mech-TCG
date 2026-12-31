@@ -70,10 +70,10 @@ const pest=(k,o={},b=terc(),v='trup')=>rana(mech(k,{st:3,parts:['Z2'],...o}),b,0
 ok('Čáp celý',pest('M8'),6);ok('Čáp poškozený',pest('M8',{hp:9}),5);ok('Kosec v 9',pest('M2',{st:9}),9);ok('Kosec v 8',pest('M2',{st:8}),7);
 ok('Dřevorubec díl',pest('M14',{},terc({parts:[dil()]}),0),6);ok('Dřevorubec trup',pest('M14'),5);ok('Brodič',pest('M5',{},mech('M11',{parts:[dil()]}),0),4);
 ok('Dělostřelkyně díl',pest('M5',{heroes:['H6']},terc({parts:[dil()]}),0),6);ok('Dělostřelkyně trup',pest('M5',{heroes:['H6']}),5);ok('Komisařka 3',pest('M5',{heroes:['H3']}),6);ok('Komisařka 7',pest('M5',{st:7,heroes:['H3']}),8);
-const DELA=/děl|kanón|kulomet|čtyřdělo|dvojdělo|hmoždíř|moždíř|trojhlaveň|trojice|dvojče/i;
+const DELA=/děl|railgun|salvová|kanón|kulomet|čtyřdělo|dvojdělo|hmoždíř|moždíř|trojhlaveň|trojice|dvojče/i;
 for(const k of DILY.filter(k=>E[k][3])){const z=E[k][3]+1+(k=='Z24'?1:0)+(/Do trupu/.test(E[k][5]||'')?1:0),c=(m,o)=>zbr(m,k,terc(),'trup',o)-z;
 ok('Devítka '+E[k][0],c('M26')==2,/kulomet/i.test(E[k][0])||k=='Z27');
-if(k!='Z16')/* neví se, jestli je to dělo: rozhodne autor */ok('Houfnice '+E[k][0],c('M10')==1,DELA.test(E[k][0]));
+ok('Houfnice '+E[k][0],c('M10')==1,DELA.test(E[k][0]));
 ok('Samurajka '+E[k][0],c('M5',{heroes:['H12']})==1,/^(Parní kosa|Dráp|.*pila|Ledová řetězovka|Parní srp)$/.test(E[k][0]));
 ok('Baterie cena '+E[k][0],(rana(mech('M23',{st:4,parts:[k]}),terc()),4-P[0].m.st),E[k][4]>=3?E[k][4]-1:E[k][4])}
 for(const k of['M12','M17','M20','M21'])ok('Protiletecké dvojče na '+M[k][0],zbr('M5','Z16',mech(k,{hp:60})),4+1+3-M[k][3]);ok('Protiletecké dvojče na zem',zbr('M5','Z16'),5);
@@ -93,6 +93,9 @@ const nas=(k,b=mech('M5'))=>{stav(null,b);P[0].hg=[k];phase='deploy';const h=P[0
 ok('nasazení',nas('M8'),[2,0,5]);ok('Poskok',nas('M4'),[4,0,5]);ok('Dělník',nas('M5'),[2,1,5]);ok('Bitevní člun',nas('M30'),[2,0,3]);
 for(const f of[0,1]){stav(null,null);phase='first';turn=1;first=t=f;P[f].hg=['M30'];P[1-f].hg=['M8'];deploy('M30');deploy('M8');ok(`Bitevní člun jako první mech, ${f?'druhé':'první'} místo`,P[1-f].m.st,2)}
 
+// --- dva stejné díly
+for(const k of DILY){stav(mech('M1',{st:9,parts:[k]}),mech('M5'));P[0].hand=[k+'b'];kresliStul();ok('upozornění na druhý kus '+E[k][0],/účinek se nesčítá/.test(document.getElementById('h').innerHTML),!['Z11','Z40','Z43'].includes(k)&&(!E[k][3]||k=='Z5'))}
+ok('dva Pancéřové díly',armor(mech('M5',{parts:['Z10','Z10']})),3);ok('dva kotle',zac(mech('M5',{parts:['Z8','Z8']}))[1],3);
 // --- pravidla kolem
 stav(mech('M5',{st:1,parts:['Z2']}),terc());shoot(0);ok('bez páry se nestřílí',[P[1].m.hp,P[0].m.st,turn],[60,1,6]);
 stav(mech('M5',{st:3,parts:['Z29']}),mech('M27',{hp:3,max:14,parts:[{k:'Z11',hp:1}]}));shoot(0);ok('smrtelná rána, která zničí i Hrudní plát',[P[1].m,P[0].pts],[null,1]);

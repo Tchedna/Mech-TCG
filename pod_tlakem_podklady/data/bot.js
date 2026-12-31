@@ -19,7 +19,7 @@ else if(co=='tlak')natlakuj();
 else end(false)}
 
 // Odhad ceny karty na stole
-function cenaKarty(c,m){const k=zk(c),e=E[k];return k[0]=='H'?5:e[3]?(m.parts.filter(x=>E[x.k][3]).length<2?e[3]+1:1):k=='Z8'||k=='Z10'?6:4}
+function cenaKarty(c,m){const k=zk(c),e=E[k];return k[0]=='H'?5:!e[3]&&zbytecny(m,k)?1:e[3]?(m.parts.filter(x=>E[x.k][3]).length<2?e[3]+1:1):k=='Z8'||k=='Z10'?6:4}
 /** Odhad jednoho tahu na právě platném stavu: tah rovnou hraje a vrací seznam akcí. sum 0 až 1 přidává náhodu. */
 function tah(sum){const akce=[],p=P[t],delej=(...a)=>{akce.push(a);proved(a)};
 if(phase=='havran'){const v=p.vyb.map(c=>zk(c)=='U1'?5:cenaKarty(c,p.m));delej('havran',R()<sum?R()*2|0:+(v[1]>v[0]))}

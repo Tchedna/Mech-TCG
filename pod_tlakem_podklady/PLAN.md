@@ -78,8 +78,8 @@ Podklad je `Pod_Tlakem31_12_2026.zip`, popis v `PREDANI_nove_karty.md` a `NAHRAN
 
 ## Testy karet (31. 12. 2026)
 - `node testy/spust.js 25` nad sestaveným `hra.html`: `testy/karty.js` porovná každou kartu s jejím textem, `testy/partie.js` hraje náhodné partie a náhodně kliká na stůl a po každé akci kontroluje stav (počet karet, nosnost, trup, pára). Po změně karty nejdřív upravit očekávání v testu, pak kartu.
-- K rozhodnutí autora: za „děla a kulomety“ (Houfnice +1) se nepočítá Protiletecké dvojče, Parní railgun ani Salvová baterie, i když Dvojče s hledím ano.
-- K rozhodnutí autora: druhý stejný díl s trvalým účinkem (Kotel, Pancéřový díl) nic nepřidá, na kartě to nestojí.
+- Houfnice počítá jako děla a kulomety i Protiletecké dvojče, Parní railgun a Salvovou baterii. Plamenomet ne.
+- Dva stejné díly s trvalým účinkem se nesčítají (`zbytecny()`), karta v ruce to hráči napíše. Autor nechal rozhodnutí na agentovi.
 
 ## Mobilní verze: cílový telefon (zadal Zed 31. 12. 2026)
 Oukitel G6: displej 6,52″, 1280 × 576, 4 GB RAM, procesor Unisoc T615, Android 16, hra na šířku. Mobilní verze se bude přizpůsobovat jemu.
@@ -116,3 +116,4 @@ Oukitel G6: displej 6,52″, 1280 × 576, 4 GB RAM, procesor Unisoc T615, Androi
 2026-12-31 · Claude Code · Bradkův test-8 nahraný na hlavní adresu mucker.cz/games/pod-tlakem/ a sloučený do main · celá partie po síti u sebe, sbírka hosta do souboru a zpět, soubory na webu shodné se sestavením
 2026-12-31 · Claude Code · turnaj pro tři s divákem (větev `turnaj`) · skriptem tři prohlížeče celý turnaj (mechům od začátku ubraný trup, ať zápasy skončí dřív), odchod hráče a kontumace, obnovení stránky, čtvrtý zájemce, stejné přezdívky; hra ve dvou po síti do konce, u jednoho PC a proti počítači spuštěná · NENASAZENO, ve třech lidech nehráno
 2026-12-31 · Claude Code · turnaj nahraný na hlavní adresu, potom hledání chyb v kartách: opraveno 12 věcí (seznam v commitu) · 777 kontrol karet, náhodné partie, 7880 náhodných kliknutí, partie po síti a turnaj skriptem · nahráno, v lidech nehráno
+2026-12-31 · Claude Code · Houfnice počítá i Protiletecké dvojče, railgun a Salvovou baterii, upozornění na druhý stejný díl · 831 kontrol karet, náhodné partie a klikání bez chyby · nahráno

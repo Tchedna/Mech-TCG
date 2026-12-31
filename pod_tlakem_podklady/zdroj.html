@@ -116,7 +116,7 @@ const zaz=(i,k,n)=>{const s=P[i].s;if(s)(s.m[k]??=[0,0,0,0])[n]++},zazMax=(i,k,v
 const has=(m,k)=>m.parts.some(x=>x.k==k);
 // Riziko výbuchu, cena nárazu a líznutí v páře; mechové M13, M18 a M19 je mají jinak. Do M12 narazit nejde.
 // Kdo má proti sobě Čtyřdělo, tomu v přetlaku riziko stoupne o čtvrtinu (9 párů 50 %, 10 párů 75 %).
-const LETA=/^M(12|17|20|21)$/,KUL=/^Z(12|13|17|27|28)$/,DEL=/^Z(5|12|13|15|17|18|19|20|23|24|27|28|47|49|50|51)$/,sp=(m,k)=>E[k][4]-(m.k=='M23'&&E[k][4]>=3?1:0);
+const LETA=/^M(12|17|20|21)$/,KUL=/^Z(12|13|17|27|28)$/,DEL=/^Z(5|12|13|14|15|16|17|18|19|20|23|24|27|28|29|47|49|50|51)$/,sp=(m,k)=>E[k][4]-(m.k=='M23'&&E[k][4]>=3?1:0);
 const riziko=m=>{const s=m.st-(m.k=='M13')-(has(m,'Z35')?1:0),en=P[P[0].m==m?1:0].m;return s>10?1:s<9?0:(s==10?.5:.25)+(en&&has(en,'Z5')?.25:0)},cenaN=m=>m.k=='M18'?0:m.k=='M25'?2:1,cenaL=m=>m.k=='M19'||has(m,'Z38')?1:2;
 // Zbraň může vystřelit, když má mech dost páry a nebyla namontovaná v tomhle tahu (od = tah montáže).
 const strili=x=>!!E[x.k][3]&&P[t].m.st>=sp(P[t].m,x.k)&&x.od!==turn;
@@ -129,6 +129,8 @@ const armor=m=>M[m.k][3]+(has(m,'Z3')?1:0)+(has(m,'Z10')?2:0)+(has(m,'Z30')?2:0)
 const zivoty=(m,k)=>E[k][2]+(m.k=='M28'?2:0);
 // Přijde o Hrudní plát: živému mechovi zbude aspoň 1 trup, zničeného to neoživí.
 const bezPlatu=m=>{m.max-=4;if(m.hp>0)m.hp=Math.max(1,m.hp-4)};
+// Trvalý účinek dvou stejných dílů se nesčítá (jinak by šel poskládat neprůstřelný pancíř). Druhý jen přidá životy, karta v ruce na to upozorní.
+const zbytecny=(m,k)=>/^Z(3|5|8|10|3\d|41|42)$/.test(k)&&!!m&&has(m,k);
 const load=m=>m.parts.reduce((s,x)=>s+E[x.k][1],m.heroes.length);
 function deploy(k){const p=P[t];pozadi();p.hg.splice(p.hg.indexOf(k),1);p.m={k,hp:M[k][2],max:M[k][2],st:k=='M4'?4:2,parts:[],heroes:[],saved:false};if(phase=='first'&&t!=first){p.m.st+=2;draw(p)}if(phase=='first'&&P[1-t].m?.k=='M30')p.m.st=Math.max(0,p.m.st-2);if(k=='M5')draw(p);if(k=='M30'&&P[1-t].m)P[1-t].m.st=Math.max(0,P[1-t].m.st-2);zaz(t,k,0);say(`Hráč ${t+1} nasadil: ${M[k][0]}`);
 // Zbraň z odhozu nemá od, takže může vystřelit hned.
@@ -350,7 +352,7 @@ function kresliStul(){if(phase=='over'&&hraje()&&!divak&&typeof Profil!='undefin
 if(choosing()&&!divak&&(J||phase!='deploy')){const list=phase=='pick'&&(J||!p.hg.length)?Object.keys(M).filter(k=>vlastni(ja(),k)):p.hg;
 const vyber=J&&phase=='pick',dve=list.length>7,tri=list.length>22,rada='display:flex;justify-content:center;gap:';
 h=box(0,dve?26:150,1720,dve?412:310,list.map(k=>card(k,phase=='pick'&&!p.hg.includes(k)?'used':'ready'+(vyber?' sel':''),!J?'':phase=='pick'?`pick('${k}')`:`deploy('${k}')`,`width:${tri?108:dve?142:210}px`,popM(k))).join(''),rada+(dve?(tri?'6px':'12px')+';flex-wrap:wrap;align-content:flex-start':'20px'))+(vyber?box(20,452,1450,230,HRDINOVE.filter(k=>vlastni(t,k)).map(k=>card(k,hrd(t).includes(k)?'ready sel':'used',`pickH('${k}')`,`width:${HRDINOVE.length>8?136:154}px`,popE(k))).join(''),rada+'8px'):'')+mid().replace('left:803px;top:30px;width:114px;height:510px',vyber?'left:1480px;top:442px;width:226px;height:276px':'left:710px;top:480px;width:300px;height:230px')}
-else{const f=p.hand.length-(p.fresh||0),N=p.hand.length,[hx,hw]=mistoRuky();h=side(0)+side(1)+mid()+`<div class="a" id="h" style="left:${hx}px;width:${hw}px">${(maj=ja(),divak?[]:p.hand).map((k,i)=>card(k,(can(k)?'':'used ')+(i>=f?'new':''),`play(${i})`,`width:${KW}px;`+(N*(KW+6)>hw?`margin:0 ${((hw-KW)/(N-1)-KW)/2}px`:''),(J&&phase=='play'&&!p.coal&&zk(k)!='U1'?`<button class="burn" onclick="event.stopPropagation();burn(${i})">Spálit +${spal(p.m)}</button>`:'')+popE(zk(k)))).join('')}</div>`;p.fresh=0;
+else{const f=p.hand.length-(p.fresh||0),N=p.hand.length,[hx,hw]=mistoRuky();h=side(0)+side(1)+mid()+`<div class="a" id="h" style="left:${hx}px;width:${hw}px">${(maj=ja(),divak?[]:p.hand).map((k,i)=>card(k,(can(k)?'':'used ')+(i>=f?'new':''),`play(${i})`,`width:${KW}px;`+(N*(KW+6)>hw?`margin:0 ${((hw-KW)/(N-1)-KW)/2}px`:''),(J&&phase=='play'&&!p.coal&&zk(k)!='U1'?`<button class="burn" onclick="event.stopPropagation();burn(${i})">Spálit +${spal(p.m)}</button>`:'')+popE(zk(k)).replace(/<\/div>$/,zbytecny(p.m,zk(k))?'<em>Už ho máš, účinek se nesčítá</em></div>':'</div>'))).join('')}</div>`;p.fresh=0;
 if(J&&phase=='havran')h+=`<div class="a" id="hv" style="left:560px;top:96px;width:600px;height:440px;${dark}z-index:6;padding:12px"><h2>Havran přinesl dvě karty</h2><p>Jednu si vezmi, druhá půjde dospod balíčku.</p><div style="display:flex;gap:30px;justify-content:center;margin-top:12px">${p.vyb.map((k,i)=>card(k,'ready',`vezmi(${i})`,'width:236px',`<div class="cap">${c1(zk(k))}</div>`)).join('')}</div></div>`}
 const c=hint();if(c&&!choosing())h+=`<div class="a" id="co" style="left:590px;top:1px;width:540px;height:28px">${c}</div>`;
 skryjTip();$('#g').innerHTML=h;autoKonec();typeof Bot!='undefined'&&Bot.krok();
