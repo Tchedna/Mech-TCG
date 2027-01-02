@@ -104,6 +104,10 @@ stav(mech('M5',{st:3,parts:['Z2']}),mech('M27',{hp:1}));P[1].hg=[];shoot(0);ok('
 stav(mech('M5',{st:3,parts:['Z2']}),mech('M27',{hp:1}));P[0].pts=5;shoot(0);ok('výhra na 6 bodů',[phase,vitez()],['over',0]);
 stav(mech('M22',{hp:2,st:11}),mech('M27',{hp:2}));P[0].hg=[];P[1].hg=[];end(false);ok('oba padnou = remíza',vitez(),2);
 stav(mech('M5',{hp:5}),mech('M5'));for(const p of P){p.d=[];p.hand=[]}end(false);ok('rez',P[0].m.hp,4);
+// Odpočet v panelu: slíbený tah se musí shodovat s tahem, kdy rez opravdu začne.
+stav(mech('M5'),mech('M5'));for(const p of P)p.d=[];{const cti=()=>+(mid().match(/rez začne nejpozději za&nbsp;(\d+)/)||[])[1],slib=[];let zacalo=0;for(let i=0;i<30&&!zacalo;i++){const tah=turn;slib.push(tah+cti());A().st=B().st=0;end(false);if(A().hp+B().hp<22)zacalo=tah}slib.pop();ok('odpočet do rzi',[...new Set(slib)],[zacalo]);ok('po začátku rzi odpočet zmizí',[cti()>0,/mech rezaví/.test(mid())],[false,true])}
+for(const[bd,t]of[[5,'9&nbsp;tahů'],[0,'4&nbsp;tahy'],[-3,'1&nbsp;tah']]){stav(mech('M5'),mech('M5'));for(const p of P){p.d=[];p.bd=bd}ok('odpočet '+t,mid().includes(`za&nbsp;${t}.`),true)}
+stav(mech('M5'),mech('M5'));P[0].d=[];ok('odpočet jen po dojití obou balíčků',/rez začne/.test(mid()),false);
 stav(null,mech('M5'),{vz:1});P[0].hg=['M8'];P[1].pts=2;P[0].bin=['Z28','Z13','Z12b'];phase='deploy';deploy('M8');ok('Poslední vzdor',[A().parts.map(x=>x.k),P[0].bin,strili(A().parts[0])],[['Z28'],['Z13','Z12b'],true]);
 stav(mech('M5'),mech('M5'),{turn:1});shoot(-1);ok('v prvním tahu se neútočí',[turn,B().hp],[1,11]);natlakuj();ok('ani netlakuje',A().st,5);
 stav(mech('M8',{st:9,heroes:['H1','H3','H4'],parts:['Z2']}),mech('M5'));P[0].hand=['Z2'];ok('nosnost',can('Z2'),false);ok('nosnost lehčí',can('Z3'),true);

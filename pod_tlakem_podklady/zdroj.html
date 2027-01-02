@@ -107,7 +107,8 @@ function init(){typeof Bot!='undefined'&&Bot.novy();opened=false;sel=ev=null;P=[
 function draw(p){const c=p.d.pop();if(c){p.hand.push(c);p.fresh=(p.fresh||0)+1}}
 // Když oběma dojde balíček i ruka, mechové rezaví: na konci tahu −1 trup, pancíř nepomůže a Mechanička už neopravuje.
 // Kdo si kartu schovává, oddálí to nejvýš o 10 tahů od dojití obou balíčků (bd = tah, kdy hráči došel balíček).
-const rez=()=>P.every(p=>!p.d.length&&(!p.hand.length||turn-Math.max(...P.map(q=>q.bd??turn))>=10));
+// doRzi = za kolik tahů rez začne, i když karty v ruce zbudou. Hráči to ukazuje panel uprostřed.
+const doRzi=()=>10-turn+Math.max(...P.map(q=>q.bd??turn+1)),rez=()=>P.every(p=>!p.d.length&&(!p.hand.length||doRzi()<=0));
 const lizne=p=>!p.drew&&p.d.length>0&&p.m.st>=cenaL(p.m);
 const say=s=>log.unshift(s);
 // Statistika partie (P[i].s): u nejsilnější rána, pa nejvíc páry, m[mech] = [nasazen, zničil, padl, vybuchl]. Do profilu ji po hře připíše data/profil.js.
@@ -337,6 +338,7 @@ if(J&&phase=='pick')h+=`<p>Vyber mechy, hrdiny a balíček.</p><p>Mechy ${p.hg.
 if(J&&(phase=='first'||phase=='deploy')){h+='<p>Klikni na mecha, kterého nasadíš.</p>';const n=phase=='deploy'&&maVzdor()?vzdorZ(p):-1;if(n>=0)h+=`<p>Poslední vzdor: vezme si z odhozu ${E[zk(p.bin[n])][0]} a může hned střílet.</p>`}
 if(J&&phase=='play'){const m=p.m;if(turn==1)h+='<p>V prvním tahu se neútočí.</p>';else if(P[1-t].m){h+=`${riziko(m)?`<p>Výbuch ${riziko(m)*100} %${has(P[1-t].m,'Z5')&&riziko(m)<1?' (z toho 25 dělá soupeřovo Čtyřdělo)':''}</p>`:''}<button onclick="choose(-1)" class="${sel===-1?'sel':''}" ${jdeN()?'':'disabled'}>${LETA.test(P[1-t].m.k)?'Narazit nejde, soupeř létá':`Narazit (pára ${cenaN(m)})`}</button>`}
 if(rez())h+='<p>Karty došly, mech rezaví: na&nbsp;konci tahu −1&nbsp;trup.</p>';
+else if(P.every(q=>!q.d.length)){const n=doRzi();h+=`<p title="Mech na konci tahu přijde o 1 trup. Když oběma dojdou i karty v ruce, začne to hned.">Balíčky došly, rez začne nejpozději za&nbsp;${n}&nbsp;${n>4?'tahů':n>1?'tahy':'tah'}.</p>`}
 h+=`<button onclick="whistle()" ${lizne(p)?'':'disabled'}>${p.d.length?`Líznout kartu (pára ${cenaL(m)})`:'Balíček je prázdný'}</button>${turn>1&&moje()?`<button onclick="natlakuj()">Natlakovat +2 (místo útoku)</button>`:""}<button onclick="end(false)">Ukončit tah</button>`}
 if(phase=='over'&&!opened&&vitez()!=2&&!divak&&(me==null||vitez()==me))h+=`<button onclick="vyhra()">Vítěz: otevřít booster</button>`;
 if(turnaj){if(phase=='over')h+=turnaj.tlacitko()}
